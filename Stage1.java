@@ -25,6 +25,11 @@ public class Stage1 extends GameWorld
         addObject(new Wall(90, 100), 604, 351);
         addObject(new Wall(175, 150), 168, 483);
         addObject(new Wall(175, 150), 824, 480);
-        addObject(new Wall(1500, 100), 512, 215);
+        addObject(new Wall(1500, 100), 512, 170);
+        addObject(new Wall(90, 100), 957, 210);
+        addObject(new Wall(90, 100), 48, 210);
+        addObject(new Wall(35, 85), 391, 230);
+        addObject(new Wall(35, 85), 611, 247);
+        addObject(new Wall(40, 50), 455, 430);
     }
 }

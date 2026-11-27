@@ -18,5 +18,16 @@ public class Stage2 extends GameWorld
         GreenfootImage bg = new GreenfootImage("rooms-composed.png");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
+        spawnPlayer();
+        
+        //add collisions
+        addObject(new Wall(35, 75), 369, 480);
+        addObject(new Wall(35, 75), 691, 232);
+        addObject(new Wall(35, 75), 385, 203);
+        addObject(new Wall(35, 75), 94, 290);
+        addObject(new Wall(35, 75), 544, 549);
+        addObject(new Wall(35, 75), 691, 577);
+        addObject(new Wall(120, 30), 340, 354);
+        addObject(new Wall(120, 30), 126, 350);
     }
 }
