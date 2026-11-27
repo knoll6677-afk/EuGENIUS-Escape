@@ -29,7 +29,9 @@ public class Eugene extends Actor
         currentDisguise = "None";
         lastX = 200;
         lastY = 300;
-        setImage("man01.png");
+        GreenfootImage img = new GreenfootImage("man01.png");
+        setImage(img);
+        
         //hurtSound = new GreenfootSound("background.mp3");
         //pickupSound = new GreenfootSound("background.mp3");
     }
@@ -57,31 +59,48 @@ public class Eugene extends Actor
     
     private void handleMovement() {
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
-            lastX = getX();
-            setLocation(getX() - moveSpeed, getY());
-            if (checkCollisions() == 2) {
-                setLocation(getX()+5, getY());
+            for (int i = 0; i < moveSpeed; i++) 
+            {
+                lastX = getX();
+                setLocation(getX() - 1, getY());
+                
+                if (checkCollisions() == 2) {
+                    setLocation(lastX, getY());
+                    break;
+                }
             }
         }
         if (Greenfoot.isKeyDown("d") || Greenfoot.isKeyDown("right")) {
-            lastX = getX();
-            setLocation(getX() + moveSpeed, getY()); 
-            if (checkCollisions() == 2) {
-                setLocation(getX()-5, getY());
+            for (int i = 0; i < moveSpeed; i++)
+            {
+                lastX = getX();
+                setLocation(getX() + 1, getY()); 
+                if (checkCollisions() == 2) {
+                    setLocation(lastX, getY());
+                    break;
+                }
             }
         }
         if (Greenfoot.isKeyDown("w") || Greenfoot.isKeyDown("up")) {
-            lastY = getY();
-            setLocation(getX(), getY() - moveSpeed); 
-            if (checkCollisions() == 2) {
-                setLocation(getX(), getY()+5);
+            for (int i = 0; i < moveSpeed; i++)
+            {
+                lastY = getY();
+                setLocation(getX(), getY() - 1);
+                if (checkCollisions() == 2) {
+                    setLocation(getX(), lastY);
+                    break;
+                }
             }
         }
         if (Greenfoot.isKeyDown("s") || Greenfoot.isKeyDown("down")) {
-            lastY = getY();
-            setLocation(getX(), getY() + moveSpeed);
-            if (checkCollisions() == 2) {
-                setLocation(getX(), getY()-5);
+            for (int i = 0; i < moveSpeed; i++)
+            {
+                lastY = getY();
+                setLocation(getX(), getY() + 1);
+                if (checkCollisions() == 2) {
+                    setLocation(getX(), lastY);
+                    break;
+                }
             }
         }
     }
@@ -96,7 +115,7 @@ public class Eugene extends Actor
                 isInvincible = false;
             }
             return 1;
-        } else if (isTouching(Barricade.class) || isTouching(MazeWall.class)) {
+        } else if (isTouching(Barricade.class) || isTouching(MazeWall.class) || isTouching(Wall.class)) {
             return 2;
         }
         return 0;

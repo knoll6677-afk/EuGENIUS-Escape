@@ -68,4 +68,20 @@ public class GameWorld extends World
         RoamingFan testing = new RoamingFan();
         addObject(testing, 600, 400);
     }
+    
+    public void act()
+    {
+        if (Greenfoot.isKeyDown("t"))
+        {
+            for (Wall wall : getObjects(Wall.class))
+            {
+                int width = wall.getImage().getWidth();
+                int height = wall.getImage().getHeight();
+                System.out.println("addObject(new Wall(" + width + ", " + height + "), " + wall.getX() + ", " + wall.getY() + ");");
+            }
+            System.out.println("-----------------------------------------------------------------------------------");
+        
+            Greenfoot.delay(20);
+        }
+    }
 }

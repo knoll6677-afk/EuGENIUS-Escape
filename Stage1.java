@@ -19,5 +19,12 @@ public class Stage1 extends GameWorld
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
         spawnPlayer();
+        
+        //add collisions for the items in the image
+        addObject(new Wall(90, 75), 395, 366);
+        addObject(new Wall(90, 100), 604, 351);
+        addObject(new Wall(175, 150), 168, 483);
+        addObject(new Wall(175, 150), 824, 480);
+        addObject(new Wall(1500, 100), 512, 215);
     }
 }
