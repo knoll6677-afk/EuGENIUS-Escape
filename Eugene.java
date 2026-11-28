@@ -17,6 +17,11 @@ public class Eugene extends Actor
     private static int lastY;
     private static GreenfootSound hurtSound;
     private static GreenfootSound pickupSound;
+    private GreenfootImage idleImg;
+    private GreenfootImage upImg;
+    private GreenfootImage downImg;
+    private GreenfootImage leftImg;
+    private GreenfootImage rightImg;
     
     /**
      * Act - do whatever the fan wants to do. This method is called whenever
@@ -24,17 +29,19 @@ public class Eugene extends Actor
      */
     
     public Eugene() {
-        GreenfootImage character = new GreenfootImage("eugene_character.png");
-        GreenfootImage outfit = new GreenfootImage("eugene_outfit.png");
-        GreenfootImage hair = new GreenfootImage("eugene_hair.png");
-        character.drawImage(outfit, 0, 0);
-        character.drawImage(hair, 0, 0);
-        setImage(character);
         moveSpeed = 3;
         isInvincible = false;
         currentDisguise = "None";
         lastX = 200;
         lastY = 300;
+        
+        idleImg = new GreenfootImage("eugene_idle.png");
+        upImg = new GreenfootImage("eugene_up.png");
+        downImg = new GreenfootImage("eugene_down.png");
+        leftImg = new GreenfootImage("eugene_left.png");
+        rightImg = new GreenfootImage("eugene_right.png");
+        
+        setImage(idleImg);
         
         
         //hurtSound = new GreenfootSound("background.mp3");
@@ -63,7 +70,10 @@ public class Eugene extends Actor
     }
     
     private void handleMovement() {
+        boolean moving = false;
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
+            setImage(leftImg);
+            moving = true;
             for (int i = 0; i < moveSpeed; i++) 
             {
                 lastX = getX();
@@ -76,6 +86,8 @@ public class Eugene extends Actor
             }
         }
         if (Greenfoot.isKeyDown("d") || Greenfoot.isKeyDown("right")) {
+            setImage(rightImg);
+            moving = true;
             for (int i = 0; i < moveSpeed; i++)
             {
                 lastX = getX();
@@ -87,6 +99,8 @@ public class Eugene extends Actor
             }
         }
         if (Greenfoot.isKeyDown("w") || Greenfoot.isKeyDown("up")) {
+            setImage(upImg);
+            moving = true;
             for (int i = 0; i < moveSpeed; i++)
             {
                 lastY = getY();
@@ -98,6 +112,8 @@ public class Eugene extends Actor
             }
         }
         if (Greenfoot.isKeyDown("s") || Greenfoot.isKeyDown("down")) {
+            setImage(downImg);
+            moving = true;
             for (int i = 0; i < moveSpeed; i++)
             {
                 lastY = getY();
@@ -107,6 +123,9 @@ public class Eugene extends Actor
                     break;
                 }
             }
+        }
+        if(!moving) {
+            setImage(idleImg);
         }
     }
     
