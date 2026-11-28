@@ -18,6 +18,7 @@ public class Stage1 extends GameWorld
         GreenfootImage bg = new GreenfootImage("concert_hall.jpg");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
+        
         spawnPlayer();
         
         //add collisions for the items in the image
@@ -31,5 +32,7 @@ public class Stage1 extends GameWorld
         addObject(new Wall(35, 85), 391, 230);
         addObject(new Wall(35, 85), 611, 247);
         addObject(new Wall(40, 50), 455, 430);
+        
+        //add objects
     }
 }

@@ -15,7 +15,7 @@ public class Barricade extends Actor
     GreenfootImage barricade = new GreenfootImage("barricade.png");
     public Barricade()
     {
-        GreenfootImage image = getImage();
+        GreenfootImage image = barricade;
         image.scale(image.getWidth() * 5, image.getHeight() * 5);
         setImage(image);
     }

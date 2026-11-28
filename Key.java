@@ -15,6 +15,6 @@ public class Key extends Actor
     GreenfootImage key = new GreenfootImage("key.png");
     public void act()
     {
-        // Add your action code here.
+        
     }
 }
