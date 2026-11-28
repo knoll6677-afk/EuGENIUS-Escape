@@ -15,7 +15,7 @@ public class MazeWall extends Actor
     GreenfootImage mazeWall = new GreenfootImage("maze_wall.png");
     public MazeWall()
     {
-        GreenfootImage image = getImage();
+        GreenfootImage image = mazeWall;
         image.scale(image.getWidth() * 5, image.getHeight() * 5);
         setImage(image);
     }

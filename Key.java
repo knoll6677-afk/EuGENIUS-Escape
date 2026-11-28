@@ -13,6 +13,11 @@ public class Key extends Actor
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     GreenfootImage key = new GreenfootImage("key.png");
+    public Key()
+    {
+        GreenfootImage image = key;
+        setImage(image);
+    }
     public void act()
     {
         
