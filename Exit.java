@@ -22,4 +22,9 @@ public class Exit extends Actor
     {
         return isOpen;
     }
+    public Exit()
+    {
+        GreenfootImage image = exit;
+        setImage(image);
+    }
 }
