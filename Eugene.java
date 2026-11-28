@@ -24,13 +24,18 @@ public class Eugene extends Actor
      */
     
     public Eugene() {
+        GreenfootImage character = new GreenfootImage("eugene_character.png");
+        GreenfootImage outfit = new GreenfootImage("eugene_outfit.png");
+        GreenfootImage hair = new GreenfootImage("eugene_hair.png");
+        character.drawImage(outfit, 0, 0);
+        character.drawImage(hair, 0, 0);
+        setImage(character);
         moveSpeed = 3;
         isInvincible = false;
         currentDisguise = "None";
         lastX = 200;
         lastY = 300;
-        GreenfootImage img = new GreenfootImage("man01.png");
-        setImage(img);
+        
         
         //hurtSound = new GreenfootSound("background.mp3");
         //pickupSound = new GreenfootSound("background.mp3");

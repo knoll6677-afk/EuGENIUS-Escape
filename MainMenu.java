@@ -15,10 +15,14 @@ public class MainMenu extends GameWorld
      */
     public MainMenu()
     {
+        GreenfootImage bg = new GreenfootImage("main_menu.png");
+        bg.scale(getWidth(), getHeight());
+        setBackground(bg);
+        
         Button start_button = new Button("new_game");
-        addObject(start_button, 498, 291);
+        addObject(start_button, 498, 391);
         Button exit_button = new Button("exit");
-        addObject(exit_button, 498, 437);
+        addObject(exit_button, 498, 465);
         
         
     }
