@@ -26,6 +26,7 @@ public class Stage1 extends GameWorld
         spawnPatrolFan(200, 350);
         GameWorld.setHearts();
         GameWorld.setHasKey(false);
+        Eugene.setLevel(1);
         
         //add collisions for the items in the image
         addObject(new Wall(90, 75), 395, 366);

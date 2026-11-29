@@ -25,6 +25,7 @@ public class Stage2 extends GameWorld
         a = spawnKey(600, 250);
         GameWorld.setHearts();
         GameWorld.setHasKey(false);
+        Eugene.setLevel(2);
         
         //add collisions
         addObject(new Wall(35, 75), 369, 480);

@@ -24,6 +24,7 @@ public class Stage3 extends GameWorld
         spawnKey(625, 300);
         GameWorld.setHearts();
         GameWorld.setHasKey(false);
+        Eugene.setLevel(3);
     }
     
     public static int getStageNum() {

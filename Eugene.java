@@ -73,6 +73,10 @@ public class Eugene extends Actor
         return lastY;
     }
     
+    public static void setLevel(int num) {
+        level = num;
+    }
+    
     private void handleMovement() {
         boolean moving = false;
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
@@ -149,12 +153,8 @@ public class Eugene extends Actor
             if (GameWorld.getHasKey()) {
                 if (level == 1) {
                     Greenfoot.setWorld(new Stage2());
-                    level++;
-                    System.out.println(level);
                 } else if (level == 2) {
                     Greenfoot.setWorld(new Stage3());
-                    level++;
-                    System.out.println(level);
                 } else {
                     GameWorld.triggerWin();
                 }
