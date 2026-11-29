@@ -12,11 +12,20 @@ public class Hilly extends Actor
     private boolean isScanning;
     private int scanDuration;
     private GreenfootSound alarmSound;
+    GreenfootImage hilly = new GreenfootImage("hilly3.png");
     
     /**
      * Act - do whatever the Hilly wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
+    public Hilly()
+    {
+        GreenfootImage image = hilly;
+        int newWidth = (int)(image.getWidth() * 0.15);
+        int newHeight = (int)(image.getHeight() * 0.15);
+        image.scale(newWidth, newHeight);
+        setImage(image);
+    }
     public void act()
     {
         // Add your action code here.
