@@ -92,6 +92,11 @@ public class GameWorld extends World
         addObject(fan, x, y);
     }
     
+    public void spawnHilly(int x, int y) {
+        Hilly boss = new Hilly();
+        addObject(boss, x, y);
+    }
+    
     public Exit spawnExit(int x, int y) {
         Exit door = new Exit();
         addObject(door, x, y);

@@ -22,7 +22,19 @@ public class Stage2 extends Stages
         
         spawnPlayer(60, 100);
         door = spawnExit(800, 650);
-        a = spawnKey(600, 250);
+        a = spawnKey(850, 180);
+        
+        spawnPatrolFan(250, 300);
+        spawnPatrolFan(450, 500);
+        spawnPatrolFan(920, 250);
+        spawnPatrolFan(150, 400);
+        spawnPatrolFan(200, 550);
+        spawnPatrolFan(750, 250);
+        spawnPatrolFan(140, 500);
+        spawnPatrolFan(300, 200);
+        spawnPatrolFan(400, 670);
+        spawnPatrolFan(450, 250);
+        
         GameWorld.setHearts();
         GameWorld.setHasKey(false);
         Eugene.setLevel(2);

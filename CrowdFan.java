@@ -12,7 +12,9 @@ public class CrowdFan extends Fan
     private int oldY;
     
     public CrowdFan() {
-        setImage("man01.png");
+        GreenfootImage img = new GreenfootImage("hilly3.png");
+        img.scale(50, 50); // Optional: resize before applying
+        setImage(img);
         baseSpeed = 1;
     }
     
@@ -22,9 +24,11 @@ public class CrowdFan extends Fan
      */
     public void act()
     {
-        swarmTowardsPlayer();
-        if (checkCollisions() == 2) {
-            setLocation(oldX, oldY);
+        if (getWorld() != null) {
+            swarmTowardsPlayer();
+            if (checkCollisions() == 2) {
+                setLocation(oldX, oldY);
+            }
         }
     }
     

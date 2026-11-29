@@ -15,7 +15,7 @@ public class PatrolFan extends Fan
     private int oldX;
     
     public PatrolFan() {
-        GreenfootImage img = new GreenfootImage("man01.png");
+        GreenfootImage img = new GreenfootImage("hilly3.png");
         img.scale(50, 50); // Optional: resize before applying
         setImage(img);
         baseSpeed = 2;
@@ -41,9 +41,16 @@ public class PatrolFan extends Fan
         }
         if (getWorld() != null) {
             calculatePatrolPath();
-            //checkCollisions();
             if (checkCollisions() == 2) {
-            setLocation(oldX, getY());
+                if (startX > endX) {
+                    endX = getX()+2;
+                    setLocation(getX()+2, getY());
+                    movingRight = true;
+                } else {
+                    movingRight = false;
+                    endX = getX()-2;
+                    setLocation(getX()-2, getY());
+                }
             }
         }
     }

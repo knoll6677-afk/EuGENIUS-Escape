@@ -24,7 +24,7 @@ public class Fan extends Actor
             getWorld().removeObject(this);
             GameWorld.loseHearts();
             return 1;
-        } else if (isTouching(Barricade.class) || isTouching(MazeWall.class)) {
+        } else if (isTouching(Barricade.class) || isTouching(Wall.class)) {
             return 2;
         }
         return 0;

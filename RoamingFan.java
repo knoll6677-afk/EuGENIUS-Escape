@@ -14,6 +14,9 @@ public class RoamingFan extends Fan
     private int worldWidth;
     
     public RoamingFan() {
+        GreenfootImage img = new GreenfootImage("hilly3.png");
+        img.scale(50, 50); // Optional: resize before applying
+        setImage(img);
         baseSpeed = 3;
         set = true;
     }
@@ -30,8 +33,16 @@ public class RoamingFan extends Fan
             worldHeight = getWorld().getHeight();
             worldWidth = getWorld().getWidth();
         }
-        move();
-        checkCollisions();
+        if (getWorld() != null) {
+            move();
+            if (checkCollisions() == 2) {
+                if (direction < 2) {
+                    direction += 2;
+                } else {
+                    direction -= 2;
+                }
+            }
+        }
     }
     
     public int newDirection(int current, int delta) {
@@ -59,7 +70,7 @@ public class RoamingFan extends Fan
             setLocation(getX() - baseSpeed, getY());
         }
         
-        if (getX() == 1 || getX() == worldWidth-1 || getY() == 1 || getY() == worldHeight-1 || Greenfoot.getRandomNumber(100) < 25) {
+        if (getX() == 1 || getX() == worldWidth-1 || getY() == 1 || getY() == worldHeight-1 || Greenfoot.getRandomNumber(100) < 10) {
             direction = newDirection(direction, Greenfoot.getRandomNumber(2));
         }
     }

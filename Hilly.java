@@ -23,8 +23,8 @@ public class Hilly extends Actor
     public Hilly()
     {
         GreenfootImage image = hilly;
-        int newWidth = (int)(image.getWidth() * 0.15);
-        int newHeight = (int)(image.getHeight() * 0.15);
+        int newWidth = (int)(image.getWidth() * 0.2);
+        int newHeight = (int)(image.getHeight() * 0.2);
         image.scale(newWidth, newHeight);
         setImage(image);
     }
