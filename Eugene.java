@@ -41,8 +41,13 @@ public class Eugene extends Actor
         leftImg = new GreenfootImage("eugene_left.png");
         rightImg = new GreenfootImage("eugene_right.png");
         
-        setImage(idleImg);
+        leftImg.scale((int) (leftImg.getWidth() * 1.5), (int) (leftImg.getHeight() * 1.5));
+        rightImg.scale((int) (rightImg.getWidth() * 1.5), (int) (rightImg.getHeight() * 1.5));
+        upImg.scale((int) (upImg.getWidth() * 1.5), (int) (upImg.getHeight() * 1.5));
+        downImg.scale((int) (downImg.getWidth() * 1.5), (int) (downImg.getHeight() * 1.5));
+        idleImg.scale((int) (idleImg.getWidth() * 1.5), (int) (idleImg.getHeight() * 1.5));
         
+        setImage(idleImg);
         
         //hurtSound = new GreenfootSound("background.mp3");
         //pickupSound = new GreenfootSound("background.mp3");
