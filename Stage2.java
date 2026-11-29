@@ -36,6 +36,33 @@ public class Stage2 extends Stages
         addObject(new Wall(35, 75), 691, 577);
         addObject(new Wall(120, 30), 340, 354);
         addObject(new Wall(120, 30), 126, 350);
+        addObject(new Wall(85, 65), 132, 577);
+        addObject(new Wall(55, 30), 347, 555);
+        addObject(new Wall(40, 40), 416, 581);
+        addObject(new Wall(170, 40), 164, 148);
+        addObject(new Wall(40, 40), 57, 179);
+        addObject(new Wall(55, 30), 357, 121);
+        addObject(new Wall(35, 75), 424, 111);
+        addObject(new Wall(40, 50), 412, 70);
+        addObject(new Wall(1700, 30), 232, 46);
+        addObject(new Wall(500, 30), 748, 360);
+        addObject(new Wall(40, 30), 526, 626);
+        addObject(new Wall(40, 40), 949, 577);
+        addObject(new Wall(55, 30), 357, 555);
+        addObject(new Wall(80, 95), 626, 467);
+        addObject(new Wall(80, 95), 749, 467);
+        addObject(new Wall(35, 65), 858, 462);
+        addObject(new Wall(40, 70), 532, 419);
+        addObject(new Wall(60, 60), 884, 609);
+        addObject(new Wall(55, 80), 917, 432);
+        addObject(new Wall(55, 80), 570, 141);
+        addObject(new Wall(55, 80), 713, 124);
+        addObject(new Wall(40, 30), 634, 133);
+        addObject(new Wall(30, 30), 742, 174);
+        addObject(new Wall(105, 35), 826, 118);
+        addObject(new Wall(40, 75), 929, 119);
+        addObject(new Wall(40, 30), 129, 239);
+        addObject(new Wall(40, 30), 209, 239);
     }
     
     public void act() {

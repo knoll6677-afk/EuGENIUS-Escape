@@ -26,6 +26,29 @@ public class Stage3 extends Stages
         GameWorld.setHearts();
         GameWorld.setHasKey(false);
         Eugene.setLevel(3);
+        
+        //add collisions
+        addObject(new Wall(100, 180), 600, 538);
+        addObject(new Wall(100, 180), 401, 538);
+        addObject(new Wall(170, 90), 837, 501);
+        addObject(new Wall(180, 95), 498, 220);
+        addObject(new Wall(170, 110), 162, 513);
+        addObject(new Wall(170, 90), 757, 227);
+        addObject(new Wall(170, 90), 240, 226);
+        addObject(new Wall(30, 55), 768, 363);
+        addObject(new Wall(30, 55), 169, 444);
+        addObject(new Wall(30, 55), 766, 164);
+        addObject(new Wall(30, 55), 581, 280);
+        addObject(new Wall(30, 100), 932, 74);
+        addObject(new Wall(30, 100), 934, 622);
+        addObject(new Wall(30, 100), 69, 620);
+        addObject(new Wall(30, 100), 67, 69);
+        addObject(new Wall(20, 90), 18, 348);
+        addObject(new Wall(20, 90), 978, 342);
+        addObject(new Wall(20, 90), 893, 68);
+        addObject(new Wall(20, 90), 624, 64);
+        addObject(new Wall(20, 90), 376, 67);
+        addObject(new Wall(20, 90), 110, 64);
     }
     
     public void act() {

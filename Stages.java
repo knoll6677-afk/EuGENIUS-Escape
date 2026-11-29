@@ -22,6 +22,7 @@ public class Stages extends GameWorld
     }
     
     public void act() {
+        super.act();
         if (GameWorld.getHearts() != 0) {
             lives.updateDisplay(GameWorld.getHearts());
         } else {
