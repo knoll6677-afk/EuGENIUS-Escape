@@ -56,11 +56,14 @@ public class Button extends Actor
         {
             if (state.equals("new_game"))
             {
+                MainMenu.stop_music();
                 Greenfoot.setWorld(new Stage1());
+                Stages.start_music();
             }
             
             if (state.equals("exit"))
             {
+                MainMenu.stop_music();
                 Greenfoot.stop();
             }
         }

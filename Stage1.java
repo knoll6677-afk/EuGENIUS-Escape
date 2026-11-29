@@ -6,7 +6,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  * @author (your name) 
  * @version (a version number or a date)
  */
-public class Stage1 extends GameWorld
+public class Stage1 extends Stages
 {
 
     /**
@@ -14,7 +14,7 @@ public class Stage1 extends GameWorld
      * 
      */
     public Stage1()
-    {
+    {    
         GreenfootImage bg = new GreenfootImage("concert_hall.jpg");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);

@@ -8,7 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class MainMenu extends GameWorld
 {
-    //private GreenfootSound bgMusic = new GreenfootSound("main_menu.mp3");  
+    private static GreenfootSound bgMusic = new GreenfootSound("main_menu.mp3");
     /**
      * Constructor for objects of class MainMenu.
      * 
@@ -24,16 +24,21 @@ public class MainMenu extends GameWorld
         Button exit_button = new Button("exit");
         addObject(exit_button, 498, 465);
         
-        
+        bgMusic.setVolume(20);
     }
     
     public void started()
     {
-        //bgMusic.playLoop();
+        bgMusic.playLoop();
     }
     
     public void stopped()
     {
-        //bgMusic.stop();
+        bgMusic.stop();
+    }
+    
+    public static void stop_music()
+    {
+        bgMusic.stop();
     }
 }
