@@ -12,6 +12,8 @@ public class Hilly extends Actor
     private boolean isScanning;
     private int scanDuration;
     private GreenfootSound alarmSound;
+    private int eugeneX;
+    private int eugeneY;
     
     /**
      * Act - do whatever the Hilly wants to do. This method is called whenever

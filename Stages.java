@@ -8,7 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Stages extends GameWorld
 {
-
+    private HeartDisplay lives;
     /**
      * Constructor for objects of class Stages.
      * 
@@ -17,6 +17,16 @@ public class Stages extends GameWorld
     public Stages()
     {
         bgMusic.setVolume(20);
+        lives = new HeartDisplay();
+        addObject(lives, 150, 75);
+    }
+    
+    public void act() {
+        if (GameWorld.getHearts() != 0) {
+            lives.updateDisplay(GameWorld.getHearts());
+        } else {
+            triggerGameOver();
+        }
     }
     
     public static void start_music()

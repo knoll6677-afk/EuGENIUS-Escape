@@ -11,7 +11,6 @@ public class GameWorld extends World
     
     private static int hearts = 3;
     private static boolean hasKey = false;
-    private HeartDisplay lives;
     /**
      * Constructor for objects of class GameWorld.
      * 
@@ -20,8 +19,6 @@ public class GameWorld extends World
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(1000, 700, 1); 
-        lives = new HeartDisplay();
-        addObject(lives, 150, 75);
     }
     
     public void act()
@@ -37,11 +34,6 @@ public class GameWorld extends World
             System.out.println("-----------------------------------------------------------------------------------");
         
             Greenfoot.delay(20);
-        }
-        if (hearts != 0) {
-            lives.updateDisplay(hearts);
-        } else {
-            triggerGameOver();
         }
     }
     

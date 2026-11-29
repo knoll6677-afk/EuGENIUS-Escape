@@ -24,6 +24,8 @@ public class Stage1 extends Stages
         door = spawnExit(980, 380);
         a = spawnKey(500, 350);
         spawnPatrolFan(200, 350);
+        spawnPatrolFan(500, 420);
+        spawnPatrolFan(500, 500);
         GameWorld.setHearts();
         GameWorld.setHasKey(false);
         Eugene.setLevel(1);
@@ -45,7 +47,10 @@ public class Stage1 extends Stages
     
     public void act() {
         super.act();
+<<<<<<< HEAD
         
+=======
+>>>>>>> 0281a351591f8e16615e3831bae3f9b70bf69b68
         if (GameWorld.getHasKey()) {
             door.updateStatus(true);
         }
