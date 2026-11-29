@@ -25,7 +25,9 @@ public class Stages extends GameWorld
         if (GameWorld.getHearts() != 0) {
             lives.updateDisplay(GameWorld.getHearts());
         } else {
+            stop_music();
             triggerGameOver();
+            Greenfoot.playSound("explosion.mp3");
         }
     }
     

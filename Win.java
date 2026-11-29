@@ -8,8 +8,6 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Win extends GameWorld
 {
-
-    //private GreenfootSound bgMusic = new GreenfootSound("win.mp3");
     /**
      * Constructor for objects of class Win.
      * 
@@ -21,24 +19,8 @@ public class Win extends GameWorld
         setBackground(bg);
     }
     
-    public void started()
-    {
-        //bgMusic.playLoop();
-    }
-    
-    public void stopped()
-    {
-        //bgMusic.stop();
-    }
-    
     public void act()
     {
-        /*
-        if (!bgMusic.isPlaying())
-        {
-            bgMusic.playLoop();
-        }
-        */
         inputAction();
     }
     
@@ -46,7 +28,6 @@ public class Win extends GameWorld
     {
         if (Greenfoot.isKeyDown("space"))
         {
-            //bgMusic.stop();
             Greenfoot.setWorld(new MainMenu());
         }
     }
