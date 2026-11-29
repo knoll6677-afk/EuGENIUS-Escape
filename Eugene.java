@@ -22,6 +22,7 @@ public class Eugene extends Actor
     private GreenfootImage downImg;
     private GreenfootImage leftImg;
     private GreenfootImage rightImg;
+    private static int level = 1;
     
     /**
      * Act - do whatever the fan wants to do. This method is called whenever
@@ -32,8 +33,6 @@ public class Eugene extends Actor
         moveSpeed = 3;
         isInvincible = false;
         currentDisguise = "None";
-        lastX = 200;
-        lastY = 300;
         
         idleImg = new GreenfootImage("eugene_idle.png");
         upImg = new GreenfootImage("eugene_up.png");
@@ -41,8 +40,13 @@ public class Eugene extends Actor
         leftImg = new GreenfootImage("eugene_left.png");
         rightImg = new GreenfootImage("eugene_right.png");
         
-        setImage(idleImg);
+        leftImg.scale((int) (leftImg.getWidth() * 1.5), (int) (leftImg.getHeight() * 1.5));
+        rightImg.scale((int) (rightImg.getWidth() * 1.5), (int) (rightImg.getHeight() * 1.5));
+        upImg.scale((int) (upImg.getWidth() * 1.5), (int) (upImg.getHeight() * 1.5));
+        downImg.scale((int) (downImg.getWidth() * 1.5), (int) (downImg.getHeight() * 1.5));
+        idleImg.scale((int) (idleImg.getWidth() * 1.5), (int) (idleImg.getHeight() * 1.5));
         
+        setImage(idleImg);
         
         //hurtSound = new GreenfootSound("background.mp3");
         //pickupSound = new GreenfootSound("background.mp3");
@@ -67,6 +71,10 @@ public class Eugene extends Actor
     
     public static int getPlayerY() {
         return lastY;
+    }
+    
+    public static void setLevel(int num) {
+        level = num;
     }
     
     private void handleMovement() {
@@ -130,7 +138,7 @@ public class Eugene extends Actor
     }
     
     public int checkCollisions() {
-        if (isTouching(CrowdFan.class) || isTouching(Hilly.class)) {
+        if (getObjectsInRange(10, Fan.class).size()>0 || getObjectsInRange(10, Hilly.class).size()>0) {
             isInvincible = true;
             if (currentTimer > 0) {
                 currentTimer--;
@@ -141,15 +149,18 @@ public class Eugene extends Actor
             return 1;
         } else if (isTouching(Barricade.class) || isTouching(MazeWall.class) || isTouching(Wall.class)) {
             return 2;
+        } else if (isTouching(Exit.class)) {
+            if (GameWorld.getHasKey()) {
+                if (level == 1) {
+                    Greenfoot.setWorld(new Stage2());
+                } else if (level == 2) {
+                    Greenfoot.setWorld(new Stage3());
+                } else {
+                    GameWorld.triggerWin();
+                }
+            }
         }
         return 0;
-    }
-    
-    public boolean isTouchingKey() {
-        if (isTouching(Key.class)) {
-            return true;
-        }
-        return false;
     }
     
     public void equipDisguise(String disguise) {

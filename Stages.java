@@ -1,0 +1,43 @@
+import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+
+/**
+ * Write a description of class Stages here.
+ * 
+ * @author (your name) 
+ * @version (a version number or a date)
+ */
+public class Stages extends GameWorld
+{
+    private HeartDisplay lives;
+    /**
+     * Constructor for objects of class Stages.
+     * 
+     */
+    private static GreenfootSound bgMusic = new GreenfootSound("idol.mp3");
+    public Stages()
+    {
+        bgMusic.setVolume(20);
+        lives = new HeartDisplay();
+        addObject(lives, 150, 75);
+    }
+    
+    public void act() {
+        if (GameWorld.getHearts() != 0) {
+            lives.updateDisplay(GameWorld.getHearts());
+        } else {
+            stop_music();
+            triggerGameOver();
+            Greenfoot.playSound("explosion.mp3");
+        }
+    }
+    
+    public static void start_music()
+    {
+        bgMusic.playLoop();
+    }
+    
+    public static void stop_music()
+    {
+        bgMusic.stop();
+    }
+}

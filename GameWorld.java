@@ -8,9 +8,9 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class GameWorld extends World
 {
-
+    
     private static int hearts = 3;
-    private boolean hasKey = false;
+    private static boolean hasKey = false;
     /**
      * Constructor for objects of class GameWorld.
      * 
@@ -19,54 +19,6 @@ public class GameWorld extends World
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
         super(1000, 700, 1); 
-    }
-    
-    public int getHearts()
-    {
-        return hearts;
-    }
-    
-    public boolean getHasKey()
-    {
-        return hasKey;
-    }
-    
-    public void setHasKey()
-    {
-        if (!hasKey)
-        {
-            hasKey = true;
-        }
-        else
-        {
-            hasKey = false;
-        }
-    }
-    
-    public static void loseHearts()
-    {
-        hearts -= 1;
-    }
-    
-    public void triggerGameOver()
-    {
-        Greenfoot.setWorld(new GameOver());
-    }
-    
-    public void triggerWin()
-    {
-        Greenfoot.setWorld(new Win());
-    }
-    
-    public void spawnPlayer()
-    {
-        Eugene eugene = new Eugene();
-        addObject(eugene, 500, 600);
-    }
-    
-    public void spawnRoamingFan() {
-        RoamingFan testing = new RoamingFan();
-        addObject(testing, 600, 400);
     }
     
     public void act()
@@ -83,5 +35,72 @@ public class GameWorld extends World
         
             Greenfoot.delay(20);
         }
+    }
+    
+    public static void setHearts() {
+        hearts = 3;
+    }
+    
+    public static int getHearts()
+    {
+        return hearts;
+    }
+    
+    public static boolean getHasKey()
+    {
+        return hasKey;
+    }
+    
+    public static void setHasKey(boolean state)
+    {
+        hasKey = state;
+    }
+    
+    public static void loseHearts()
+    {
+        hearts -= 1;
+    }
+    
+    public static void triggerGameOver()
+    {
+        Greenfoot.setWorld(new GameOver());
+    }
+    
+    public static void triggerWin()
+    {
+        Greenfoot.setWorld(new Win());
+    }
+    
+    Eugene eugene = new Eugene();
+    public void spawnPlayer(int x, int y)
+    {
+        addObject(eugene, x, y);
+    }
+    
+    public void spawnCrowdFan(int x, int y) {
+        CrowdFan fan = new CrowdFan();
+        addObject(fan, x, y);
+    }
+    
+    public void spawnPatrolFan(int x, int y) {
+        PatrolFan fan = new PatrolFan();
+        addObject(fan, x, y);
+    }
+    
+    public void spawnRoamingFan(int x, int y) {
+        RoamingFan fan = new RoamingFan();
+        addObject(fan, x, y);
+    }
+    
+    public Exit spawnExit(int x, int y) {
+        Exit door = new Exit();
+        addObject(door, x, y);
+        return door;
+    }
+    
+    public Key spawnKey(int x, int y) {
+        Key a = new Key();
+        addObject(a, x, y);
+        return a;
     }
 }

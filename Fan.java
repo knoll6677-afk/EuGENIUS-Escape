@@ -17,7 +17,6 @@ public class Fan extends Actor
      */
     public void act()
     {
-        //tbd
     }
     
     public int checkCollisions() {

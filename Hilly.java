@@ -13,6 +13,8 @@ public class Hilly extends Actor
     private int scanDuration;
     private GreenfootSound alarmSound;
     GreenfootImage hilly = new GreenfootImage("hilly3.png");
+    private int eugeneX;
+    private int eugeneY;
     
     /**
      * Act - do whatever the Hilly wants to do. This method is called whenever

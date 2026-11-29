@@ -1,11 +1,13 @@
 #BlueJ class context
 comment0.target=MainMenu
-comment0.text=\n\ Write\ a\ description\ of\ class\ MainMenu\ here.\n\ \n\ @author\ (your\ name)\ \n\ @version\ (a\ version\ number\ or\ a\ date)\n
+comment0.text=\r\n\ Write\ a\ description\ of\ class\ MainMenu\ here.\r\n\ \r\n\ @author\ (your\ name)\ \r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
 comment1.params=
 comment1.target=MainMenu()
-comment1.text=\n\ Constructor\ for\ objects\ of\ class\ MainMenu.\n\ \n
+comment1.text=\r\n\ Constructor\ for\ objects\ of\ class\ MainMenu.\r\n\ \r\n
 comment2.params=
 comment2.target=void\ started()
 comment3.params=
-comment3.target=void\ stopped()
-numComments=4
+comment3.target=void\ stop_music()
+comment4.params=
+comment4.target=void\ act()
+numComments=5
