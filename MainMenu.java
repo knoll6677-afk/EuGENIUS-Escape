@@ -33,13 +33,16 @@ public class MainMenu extends GameWorld
         bgMusic.playLoop();
     }
     
-    public void stopped()
+    public static void stop_music()
     {
         bgMusic.stop();
     }
     
-    public static void stop_music()
+    public void act()
     {
-        bgMusic.stop();
+        if (!bgMusic.isPlaying())
+        {
+            bgMusic.playLoop();
+        }
     }
 }

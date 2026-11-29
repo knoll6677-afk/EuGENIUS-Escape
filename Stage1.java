@@ -47,10 +47,6 @@ public class Stage1 extends Stages
     
     public void act() {
         super.act();
-<<<<<<< HEAD
-        
-=======
->>>>>>> 0281a351591f8e16615e3831bae3f9b70bf69b68
         if (GameWorld.getHasKey()) {
             door.updateStatus(true);
         }
