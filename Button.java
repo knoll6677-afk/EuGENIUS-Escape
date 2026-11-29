@@ -48,6 +48,30 @@ public class Button extends Actor
             buttonImg.drawImage(textImg, x, y);
             setImage(buttonImg);
         }
+        
+        if (action.equals("controls"))
+        {
+            GreenfootImage buttonImg = new GreenfootImage("button_rectangle_depth_gloss_red.png");
+            GreenfootImage textImg = new GreenfootImage("CONTROLS", 36, Color.WHITE, new Color(0, 0, 0, 0));
+            
+            int x = (buttonImg.getWidth() - textImg.getWidth()) / 2;
+            int y = (buttonImg.getHeight() - textImg.getHeight()) / 2;
+            
+            buttonImg.drawImage(textImg, x, y);
+            setImage(buttonImg);
+        }
+        
+        if (action.equals("return"))
+        {
+            GreenfootImage buttonImg = new GreenfootImage("button_rectangle_depth_gloss_red.png");
+            GreenfootImage textImg = new GreenfootImage("RETURN", 48, Color.WHITE, new Color(0, 0, 0, 0));
+            
+            int x = (buttonImg.getWidth() - textImg.getWidth()) / 2;
+            int y = (buttonImg.getHeight() - textImg.getHeight()) / 2;
+            
+            buttonImg.drawImage(textImg, x, y);
+            setImage(buttonImg);
+        }
     }
     
     public void act()
@@ -62,6 +86,14 @@ public class Button extends Actor
             if (state.equals("exit"))
             {
                 Greenfoot.stop();
+            }
+            
+            if (state.equals("controls")) {
+                Greenfoot.setWorld(new ControlDesc());
+            }
+            
+            if (state.equals("return")) {
+                Greenfoot.setWorld(new MainMenu());
             }
         }
     }

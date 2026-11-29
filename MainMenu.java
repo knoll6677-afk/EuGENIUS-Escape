@@ -23,7 +23,8 @@ public class MainMenu extends GameWorld
         addObject(start_button, 498, 391);
         Button exit_button = new Button("exit");
         addObject(exit_button, 498, 465);
-        
+        Button controls_button = new Button("controls");
+        addObject(controls_button, 498, 539);
         
     }
     

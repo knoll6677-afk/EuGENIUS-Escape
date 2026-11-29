@@ -16,10 +16,18 @@ public class Key extends Actor
     public Key()
     {
         GreenfootImage image = key;
+        image.scale(image.getWidth()/2, image.getHeight()/2);
         setImage(image);
     }
     public void act()
     {
-        
+        checkCollisions();
+    }
+    
+    public void checkCollisions() {
+        if (getObjectsInRange(15, Eugene.class).size()>0) {
+            getWorld().removeObject(this);
+            GameWorld.setHasKey(true);
+        }
     }
 }

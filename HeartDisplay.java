@@ -21,6 +21,7 @@ public class HeartDisplay extends Actor
     {
         updateDisplay(3);
     }
+    
     public void updateDisplay(int currentHearts)
     {
         int heartWidth = fullHeart.getWidth();
