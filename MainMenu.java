@@ -23,8 +23,14 @@ public class MainMenu extends GameWorld
         addObject(start_button, 498, 391);
         Button exit_button = new Button("exit");
         addObject(exit_button, 498, 465);
+<<<<<<< HEAD
         
         bgMusic.setVolume(20);
+=======
+        Button controls_button = new Button("controls");
+        addObject(controls_button, 498, 539);
+        
+>>>>>>> 5699c7af9ff53c52ba47eb774bbb64675630511e
     }
     
     public void started()

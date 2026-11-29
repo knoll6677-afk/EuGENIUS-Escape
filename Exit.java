@@ -26,5 +26,7 @@ public class Exit extends Actor
     {
         GreenfootImage image = exit;
         setImage(image);
+        
+        isOpen = false;
     }
 }

@@ -12,7 +12,7 @@ public class CrowdFan extends Fan
     private int oldY;
     
     public CrowdFan() {
-        setImage("woman01.png");
+        setImage("man01.png");
         baseSpeed = 1;
     }
     

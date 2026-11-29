@@ -8,7 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Stage3 extends Stages
 {
-
+    
     /**
      * Constructor for objects of class Stage3.
      * 
@@ -18,5 +18,16 @@ public class Stage3 extends Stages
         GreenfootImage bg = new GreenfootImage("casino.png");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
+        
+        spawnPlayer(500, 680);
+        spawnExit(500, 50);
+        spawnKey(625, 300);
+        GameWorld.setHearts();
+        GameWorld.setHasKey(false);
+        Eugene.setLevel(3);
+    }
+    
+    public static int getStageNum() {
+        return 1;
     }
 }

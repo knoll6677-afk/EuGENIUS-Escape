@@ -8,7 +8,8 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Stage1 extends Stages
 {
-
+    private Exit door;
+    private Key a;
     /**
      * Constructor for objects of class Stage1.
      * 
@@ -19,7 +20,13 @@ public class Stage1 extends Stages
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
         
-        spawnPlayer();
+        spawnPlayer(50, 380);
+        door = spawnExit(980, 380);
+        a = spawnKey(500, 350);
+        spawnPatrolFan(200, 350);
+        GameWorld.setHearts();
+        GameWorld.setHasKey(false);
+        Eugene.setLevel(1);
         
         //add collisions for the items in the image
         addObject(new Wall(90, 75), 395, 366);
@@ -34,5 +41,15 @@ public class Stage1 extends Stages
         addObject(new Wall(40, 50), 455, 430);
         
         //add objects
+    }
+    
+    public void act() {
+        if (GameWorld.getHasKey()) {
+            door.updateStatus(true);
+        }
+    }
+    
+    public static int getStageNum() {
+        return 1;
     }
 }
