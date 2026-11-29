@@ -18,12 +18,12 @@ public class MainMenu extends GameWorld
         GreenfootImage bg = new GreenfootImage("main_menu.png");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
+        bgMusic.setVolume(20);
         
         Button start_button = new Button("new_game");
         addObject(start_button, 498, 391);
         Button exit_button = new Button("exit");
         addObject(exit_button, 498, 465);
-        bgMusic.setVolume(20);
         Button controls_button = new Button("controls");
         addObject(controls_button, 498, 539);
     }

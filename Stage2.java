@@ -38,6 +38,13 @@ public class Stage2 extends Stages
         addObject(new Wall(120, 30), 126, 350);
     }
     
+    public void act() {
+        super.act();
+        if (GameWorld.getHasKey()) {
+            door.updateStatus(true);
+        }
+    }
+    
     public static int getStageNum() {
         return 1;
     }
