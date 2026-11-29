@@ -49,7 +49,7 @@ public class GameWorld extends World
         hearts = 3;
     }
     
-    public int getHearts()
+    public static int getHearts()
     {
         return hearts;
     }
@@ -69,7 +69,7 @@ public class GameWorld extends World
         hearts -= 1;
     }
     
-    public void triggerGameOver()
+    public static void triggerGameOver()
     {
         Greenfoot.setWorld(new GameOver());
     }
