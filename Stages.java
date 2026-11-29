@@ -28,6 +28,7 @@ public class Stages extends GameWorld
         } else {
             stop_music();
             triggerGameOver();
+            Greenfoot.delay(3);
             Greenfoot.playSound("explosion.mp3");
         }
     }

@@ -157,6 +157,9 @@ public class Eugene extends Actor
                     Greenfoot.setWorld(new Stage3());
                 } else {
                     GameWorld.triggerWin();
+                    Greenfoot.delay(3);
+                    Stages.stop_music();
+                    Greenfoot.playSound("win.mp3");
                 }
             }
         }
