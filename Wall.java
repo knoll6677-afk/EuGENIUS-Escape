@@ -16,16 +16,16 @@ public class Wall extends Actor
     {
         setSize(width, height);
     }
-    
+      
     public void setSize(int width, int height)
     {
         GreenfootImage img = new GreenfootImage(width, height);
-        img.setColor(new Color(255, 0, 0, 120));
+        img.setTransparency(0);
         img.fill();
         
         setImage(img);
     }
-    
+    /*
     public void act()
     {
         if (Greenfoot.mouseClicked(this))
@@ -33,4 +33,5 @@ public class Wall extends Actor
             getWorld().addObject(new Wall(getImage().getWidth(), getImage().getHeight()), getX() + 10, getY());
         }
     }
+    */
 }
