@@ -42,7 +42,7 @@ public class MainMenu extends GameWorld
     {
         if (!bgMusic.isPlaying())
         {
-            bgMusic.playLoop();
+            bgMusic.play();
         }
     }
 }
