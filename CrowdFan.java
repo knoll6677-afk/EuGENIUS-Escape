@@ -12,8 +12,8 @@ public class CrowdFan extends Fan
     private int oldY;
     
     public CrowdFan() {
-        GreenfootImage img = new GreenfootImage("hilly3.png");
-        img.scale(50, 50); // Optional: resize before applying
+        GreenfootImage img = new GreenfootImage("crowd_fan.png");
+        img.scale(20, 50); // Optional: resize before applying
         setImage(img);
         baseSpeed = 1;
     }

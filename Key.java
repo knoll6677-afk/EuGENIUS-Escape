@@ -28,6 +28,7 @@ public class Key extends Actor
     public void checkCollisions() {
         if (getObjectsInRange(15, Eugene.class).size()>0) {
             getWorld().removeObject(this);
+            Greenfoot.playSound("key_sound.wav");
             GameWorld.setHasKey(true);
         }
     }

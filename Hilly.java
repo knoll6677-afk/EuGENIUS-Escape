@@ -27,12 +27,28 @@ public class Hilly extends Actor
         int newHeight = (int)(image.getHeight() * 0.2);
         image.scale(newWidth, newHeight);
         setImage(image);
+        alarmSound = new GreenfootSound("alarm.wav");
     }
     public void act()
     {
-        // Add your action code here.
+        checkProximity();
     }
-    
+    private void checkProximity() {
+        if(!getObjectsInRange(150, Eugene.class).isEmpty())
+        {
+            if(!alarmSound.isPlaying())
+            {
+                alarmSound.playLoop();
+            }
+        }
+        else 
+        {
+            if(alarmSound.isPlaying())
+            {
+                alarmSound.stop();
+            }
+        }
+    }
     public void scanForMovement() {
         
     }

@@ -59,6 +59,7 @@ public class GameWorld extends World
     public static void loseHearts()
     {
         hearts -= 1;
+        Greenfoot.playSound("hurt.wav");
     }
     
     public static void triggerGameOver()

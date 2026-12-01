@@ -14,8 +14,8 @@ public class RoamingFan extends Fan
     private int worldWidth;
     
     public RoamingFan() {
-        GreenfootImage img = new GreenfootImage("hilly3.png");
-        img.scale(50, 50); // Optional: resize before applying
+        GreenfootImage img = new GreenfootImage("roaming_fan.png");
+        img.scale(20, 50); // Optional: resize before applying
         setImage(img);
         baseSpeed = 3;
         set = true;
