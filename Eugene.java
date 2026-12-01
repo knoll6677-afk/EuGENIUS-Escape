@@ -80,7 +80,7 @@ public class Eugene extends Actor
     
     private void handleMovement() {
         boolean moving = false;
-        hasMoved = getX()-1 == lastX && getY()-1 == lastY;
+        hasMoved = getX()-1 == lastX || getY()-1 == lastY;
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
             setImage(leftImg);
             moving = true;
@@ -156,7 +156,7 @@ public class Eugene extends Actor
                 if (level == 1) {
                     Greenfoot.setWorld(new Stage2());
                 } else if (level == 2) {
-                    Greenfoot.setWorld(new Stage3());
+                    Greenfoot.setWorld(new Stage3Warning());
                 } else if (level == 3 && !GameWorld.getSecretStage()) {
                     GameWorld.triggerWin();
                     Stages.stop_music();

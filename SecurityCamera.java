@@ -8,12 +8,13 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class SecurityCamera extends Actor
 {
-    private int cameraStateTimer = 200;
-    private int defaultTimer = 50;
+    private int cameraStateTimer = 250;
+    private int defaultTimer = 250;
     private static boolean isScanning;
-    private int scanDuration = 50;
+    private int scanDuration = 70;
     GreenfootImage image = new GreenfootImage("camera.png");
     GreenfootImage redCam = new GreenfootImage("camera_red.png");
+    private static GreenfootSound scanning = new GreenfootSound("scan.mp3");
     private int width = (int)(image.getWidth() * 0.08);
     private int height = (int)(image.getWidth() * 0.08);
     
@@ -35,20 +36,21 @@ public class SecurityCamera extends Actor
     
     public void scan() {
         cameraStateTimer--;
-        if (cameraStateTimer <= 0)
-        {
+        if (cameraStateTimer <= 0) {
             cameraStateTimer = defaultTimer;
-            setImage(image);
         }
-        if (cameraStateTimer <= 50 && cameraStateTimer > 0)
-        {
-            //scanDuration--;
-            for (int i = 0; i < scanDuration; i++) {
-                setImage(redCam);
+        if (cameraStateTimer <= scanDuration) {
+            setImage(redCam);
+            scanning.playLoop();
+            if (cameraStateTimer <= 40) {
                 if (Eugene.getHasMoved()) {
+                    scanning.stop();
                     GameWorld.triggerGameOver();
                 }
             }
+        } else {
+            setImage(image);
+            scanning.stop();
         }
     }
     

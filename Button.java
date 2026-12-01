@@ -72,6 +72,18 @@ public class Button extends Actor
             buttonImg.drawImage(textImg, x, y);
             setImage(buttonImg);
         }
+        
+        if (action.equals("next"))
+        {
+            GreenfootImage buttonImg = new GreenfootImage("button_rectangle_depth_gloss_yellow.png");           
+            GreenfootImage textImg = new GreenfootImage("NEXT", 48, Color.WHITE, new Color(0, 0, 0, 0));
+
+            int x = (buttonImg.getWidth() - textImg.getWidth()) / 2;
+            int y = (buttonImg.getHeight() - textImg.getHeight()) / 2;
+
+            buttonImg.drawImage(textImg, x, y);
+            setImage(buttonImg);
+        }
     }
     
     public void act()
@@ -97,6 +109,10 @@ public class Button extends Actor
             
             if (state.equals("return")) {
                 Greenfoot.setWorld(new MainMenu());
+            }
+            
+            if (state.equals("next")) {
+                Greenfoot.setWorld(new Stage3());
             }
         }
     }

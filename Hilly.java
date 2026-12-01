@@ -42,10 +42,8 @@ public class Hilly extends Actor
         }
         checkProximity();
         cameraStateTimer--;
-        setImage(hilly);
         if (cameraStateTimer <= 0)
         {
-            scan = true;
             cameraStateTimer = defaultTimer;
         }
     }
