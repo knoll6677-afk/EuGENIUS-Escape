@@ -14,7 +14,7 @@ public class Win extends GameWorld
      */
     public Win()
     {
-        GreenfootImage bg = new GreenfootImage("win.jpg");
+        GreenfootImage bg = new GreenfootImage("win3.png");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
     }

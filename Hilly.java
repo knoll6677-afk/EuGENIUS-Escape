@@ -13,6 +13,7 @@ public class Hilly extends Actor
     private static boolean scan;
     private GreenfootSound alarmSound;
     GreenfootImage hilly = new GreenfootImage("hilly3.png");
+    GreenfootImage hillyTurn = new GreenfootImage("hilly3 copy.png");
     private int width = (int)(hilly.getWidth() * 0.25);
     private int height = (int)(hilly.getWidth() * 0.25);
     private int eugeneX;

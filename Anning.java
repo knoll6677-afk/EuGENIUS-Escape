@@ -15,10 +15,11 @@ public class Anning extends Actor
     
     private int fireCooldown = 50;
     private int maxCooldown = 50;
-    
+    GreenfootImage anning = new GreenfootImage("anning.png");
+    GreenfootImage anningTurn = new GreenfootImage("anning copy.png");
     public Anning()
     {
-        GreenfootImage image = new GreenfootImage("anning.png");
+        GreenfootImage image = anning;
         int newWidth = (int)(image.getWidth() * 5);
         int newHeight = (int)(image.getHeight() * 5);
         image.scale(newWidth, newHeight);
