@@ -108,6 +108,12 @@ public class GameWorld extends World
         addObject(fan, x, y);
     }
     
+    public SecurityCamera spawnCamera(int x, int y, String direction) {
+        SecurityCamera camera = new SecurityCamera(direction);
+        addObject(camera, x, y);
+        return camera;
+    }
+    
     public void spawnHilly(int x, int y) {
         Hilly boss = new Hilly();
         addObject(boss, x, y);

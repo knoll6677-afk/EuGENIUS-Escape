@@ -23,6 +23,7 @@ public class Eugene extends Actor
     private GreenfootImage leftImg;
     private GreenfootImage rightImg;
     private static int level = 1;
+    private static boolean hasMoved = true;
     
     /**
      * Act - do whatever the fan wants to do. This method is called whenever
@@ -57,8 +58,8 @@ public class Eugene extends Actor
         handleMovement();
     }
     
-    public boolean getHasMoved() {
-        return lastX == getX() && lastY == getY();
+    public static boolean getHasMoved() {
+        return hasMoved;
     }
     
     public static boolean getInvincibility() {
@@ -79,6 +80,7 @@ public class Eugene extends Actor
     
     private void handleMovement() {
         boolean moving = false;
+        hasMoved = getX()-1 == lastX && getY()-1 == lastY;
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
             setImage(leftImg);
             moving = true;

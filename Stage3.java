@@ -10,6 +10,7 @@ public class Stage3 extends Stages
 {
     private Exit door;
     private Key a;
+    private SecurityCamera camera;
     /**
      * Constructor for objects of class Stage3.
      * 
@@ -31,6 +32,7 @@ public class Stage3 extends Stages
         spawnPatrolFan(950, 200);
         spawnRoamingFan(350, 400);
         spawnRoamingFan(650, 400);
+        camera = spawnCamera(390, 300, "right");
         
         GameWorld.setHearts();
         GameWorld.setHasKey(false);
@@ -70,4 +72,5 @@ public class Stage3 extends Stages
     public static int getStageNum() {
         return 1;
     }
+    
 }

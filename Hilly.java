@@ -8,13 +8,18 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Hilly extends Actor
 {
-    private int cameraStateTimer;
-    private boolean isScanning;
-    private int scanDuration;
+    private int cameraStateTimer = 100;
+    private int defaultTimer = 100;
+    private static boolean scan;
     private GreenfootSound alarmSound;
     GreenfootImage hilly = new GreenfootImage("hilly3.png");
+    private int width = (int)(hilly.getWidth() * 0.25);
+    private int height = (int)(hilly.getWidth() * 0.25);
     private int eugeneX;
     private int eugeneY;
+    private boolean set = true;
+    private World world;
+    private SecurityCamera camera;
     
     /**
      * Act - do whatever the Hilly wants to do. This method is called whenever
@@ -23,16 +28,28 @@ public class Hilly extends Actor
     public Hilly()
     {
         GreenfootImage image = hilly;
-        int newWidth = (int)(image.getWidth() * 0.2);
-        int newHeight = (int)(image.getHeight() * 0.2);
-        image.scale(newWidth, newHeight);
+        image.scale(width, height);
         setImage(image);
         alarmSound = new GreenfootSound("alarm.wav");
+        
     }
     public void act()
     {
+        if (set) {
+            world = getWorld();
+            camera = world.getObjects(SecurityCamera.class).get(0);
+            set = false;
+        }
         checkProximity();
+        cameraStateTimer--;
+        setImage(hilly);
+        if (cameraStateTimer <= 0)
+        {
+            scan = true;
+            cameraStateTimer = defaultTimer;
+        }
     }
+    
     private void checkProximity() {
         if(!getObjectsInRange(150, Eugene.class).isEmpty())
         {
@@ -48,12 +65,5 @@ public class Hilly extends Actor
                 alarmSound.stop();
             }
         }
-    }
-    public void scanForMovement() {
-        
-    }
-    
-    public void toggleCameras(boolean isScanning) {
-        
     }
 }
