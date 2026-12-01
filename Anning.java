@@ -13,8 +13,8 @@ public class Anning extends Actor
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     
-    private int fireCooldown = 50;
-    private int maxCooldown = 50;
+    private int fireCooldown = 70;
+    private int maxCooldown = 70;
     
     public Anning()
     {
