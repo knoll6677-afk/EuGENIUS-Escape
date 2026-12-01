@@ -18,9 +18,9 @@ public class Anning extends Actor
     
     public Anning()
     {
-        GreenfootImage image = new GreenfootImage("hilly3.png");
-        int newWidth = (int)(image.getWidth() * 0.2);
-        int newHeight = (int)(image.getHeight() * 0.2);
+        GreenfootImage image = new GreenfootImage("anning.png");
+        int newWidth = (int)(image.getWidth() * 5);
+        int newHeight = (int)(image.getHeight() * 5);
         image.scale(newWidth, newHeight);
         setImage(image);
     }
