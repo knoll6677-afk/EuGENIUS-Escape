@@ -1,0 +1,56 @@
+import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
+
+/**
+ * Write a description of class Anning here.
+ * 
+ * @author (your name) 
+ * @version (a version number or a date)
+ */
+public class Anning extends Actor
+{
+    /**
+     * Act - do whatever the Anning wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
+    
+    private int fireCooldown = 50;
+    private int maxCooldown = 50;
+    
+    public Anning()
+    {
+        GreenfootImage image = new GreenfootImage("hilly3.png");
+        int newWidth = (int)(image.getWidth() * 0.2);
+        int newHeight = (int)(image.getHeight() * 0.2);
+        image.scale(newWidth, newHeight);
+        setImage(image);
+    }
+    
+    public void act()
+    {
+        fireCooldown--;
+        
+        if (fireCooldown <= 0)
+        {
+            fireAtEugene();
+            fireCooldown = maxCooldown;
+        }
+    }
+    
+    private void fireAtEugene()
+    {
+        World world = getWorld();
+        
+        Actor eugene = world.getObjects(Eugene.class).get(0);
+        
+        int eugeneX = Eugene.getPlayerX();
+        int eugeneY = Eugene.getPlayerY();
+        
+        int angle = (int) Math.toDegrees(Math.atan2(eugeneY - getY(), eugeneX - getX()));
+        
+        ThumbsDown projectile = new ThumbsDown();
+        
+        projectile.setRotation(angle);
+        
+        world.addObject(projectile, getX(), getY());
+    }
+}

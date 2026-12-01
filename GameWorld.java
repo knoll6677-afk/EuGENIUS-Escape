@@ -72,6 +72,21 @@ public class GameWorld extends World
         Greenfoot.setWorld(new Win());
     }
     
+    public static boolean getSecretStage()
+    {
+        int chance = Greenfoot.getRandomNumber(100);
+        
+        if (chance < 100)
+        {
+            return true;
+        }
+        
+        else
+        {
+            return false;
+        }
+    }
+    
     Eugene eugene = new Eugene();
     public void spawnPlayer(int x, int y)
     {

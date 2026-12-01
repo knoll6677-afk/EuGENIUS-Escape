@@ -8,7 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class MainMenu extends GameWorld
 {
-    private static GreenfootSound bgMusic = new GreenfootSound("main_menu.mp3");
+    private static GreenfootSound bgMusic = new GreenfootSound("main_menu_real.wav");
     /**
      * Constructor for objects of class MainMenu.
      * 

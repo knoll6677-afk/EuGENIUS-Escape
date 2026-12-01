@@ -13,7 +13,7 @@ public class Stages extends GameWorld
      * Constructor for objects of class Stages.
      * 
      */
-    private static GreenfootSound bgMusic = new GreenfootSound("idol_real.mp3");
+    private static GreenfootSound bgMusic = new GreenfootSound("idol_real.wav");
     public Stages()
     {
         bgMusic.setVolume(20);
