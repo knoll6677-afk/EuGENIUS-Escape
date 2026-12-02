@@ -41,7 +41,7 @@ public class GameWorld extends World
     public static void setHearts() {
         hearts = 3;
         
-        if (Eugene.getDisguise().equals("disguise1.png"))
+        if (Eugene.getDisguise().equals("disguise1.png") || Eugene.getDisguise().equals("disguise2.png"))
         {
             hearts = 4;
         }

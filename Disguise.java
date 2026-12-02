@@ -13,12 +13,14 @@ public class Disguise extends Actor
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     private String currentDisguise;
+    private DisguiseTutorial tutorial;
     public Disguise()
     {
         setDisguise("disguise1.png");
     }
-    public Disguise(String startingImage)
+    public Disguise(String startingImage, DisguiseTutorial tutorial)
     {
+        this.tutorial = tutorial;
         setDisguise(startingImage);
     }
     public void act()
@@ -32,17 +34,33 @@ public class Disguise extends Actor
     public void setDisguise(String imageName)
     {
         currentDisguise = imageName;
-        setImage(imageName);
+
+        GreenfootImage image = new GreenfootImage(imageName);
+        image.scale(image.getWidth() * 2, image.getHeight() * 2);
+
+        setImage(image);
     }
     public void changeDisguise()
     {
-        if(currentDisguise.equals("disguise1.png"))
+        if (currentDisguise.equals("disguise1.png"))
         {
             setDisguise("disguise2.png");
         }
         else
         {
             setDisguise("disguise1.png");
+        }
+        
+        if (tutorial != null)
+        {
+            if (currentDisguise.equals("disguise1.png"))
+            {
+                tutorial.updateTutorial(1);
+            }
+            else
+            {
+                tutorial.updateTutorial(2);
+            }
         }
     }
     public String getDisguiseType()

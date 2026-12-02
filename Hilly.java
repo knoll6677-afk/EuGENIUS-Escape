@@ -11,7 +11,7 @@ public class Hilly extends Actor
     private int cameraStateTimer = 100;
     private int defaultTimer = 100;
     private static boolean scan;
-    private GreenfootSound alarmSound;
+    private static GreenfootSound alarmSound;
     GreenfootImage hilly = new GreenfootImage("hilly3.png");
     GreenfootImage hillyTurn = new GreenfootImage("hilly3 copy.png");
     private int width = (int)(hilly.getWidth() * 0.25);
@@ -64,7 +64,7 @@ public class Hilly extends Actor
     }
     
     private void checkProximity() {
-        if(!getObjectsInRange(150, Eugene.class).isEmpty())
+        if(!getObjectsInRange(150, Eugene.class).isEmpty() && getWorld() instanceof Stage3)
         {
             if(!alarmSound.isPlaying())
             {
@@ -78,5 +78,10 @@ public class Hilly extends Actor
                 alarmSound.stop();
             }
         }
+    }
+    
+    public static void stopAlarm()
+    {
+        alarmSound.stop();
     }
 }

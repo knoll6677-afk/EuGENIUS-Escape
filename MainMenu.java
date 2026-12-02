@@ -45,4 +45,9 @@ public class MainMenu extends GameWorld
             bgMusic.play();
         }
     }
+    
+    public void stopped()
+    {
+        bgMusic.stop();
+    }
 }

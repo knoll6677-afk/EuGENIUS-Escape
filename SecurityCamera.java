@@ -46,6 +46,7 @@ public class SecurityCamera extends Actor
                 if (Eugene.getHasMoved()) {
                     scanning.stop();
                     Stages.stop_music();
+                    Hilly.stopAlarm();
                     GameWorld.triggerGameOver();
                     Greenfoot.playSound("explosion.mp3");
                 }

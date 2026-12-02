@@ -17,19 +17,6 @@ public class GameOver extends GameWorld
         GreenfootImage bg = new GreenfootImage("014.png");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
-    }
-        
-    public void act()
-    {
-        inputAction();
-    }
-    
-    public void inputAction()
-    {
-        if (Greenfoot.isKeyDown("space"))
-        {
-            //bgMusic.stop();
-            Greenfoot.setWorld(new MainMenu());
-        }
+        addObject(new Button("return"), 502, 609);
     }
 }

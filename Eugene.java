@@ -153,13 +153,11 @@ public class Eugene extends Actor
         } else if (isTouching(Exit.class)) {
             if (GameWorld.getHasKey()) {
                 if (level == 1) {
-<<<<<<< HEAD
                     equipDisguise("disguise1.png");
                     Greenfoot.setWorld(new Stage2());
-=======
                     Greenfoot.setWorld(new Stage2Msg());
->>>>>>> 7e8c27009ab305fef838dae90e5836b2c48f72b0
                 } else if (level == 2) {
+                    equipDisguise("disguise2.png");
                     Greenfoot.setWorld(new Stage3Msg());
                 } else if (level == 3 && !GameWorld.getSecretStage()) {
                     GameWorld.triggerWin();

@@ -60,6 +60,12 @@ public class Stage3 extends Stages
         addObject(new Wall(20, 90), 624, 64);
         addObject(new Wall(20, 90), 376, 67);
         addObject(new Wall(20, 90), 110, 64);
+        
+        //add disguise
+        DisguiseTutorial tutorial = new DisguiseTutorial(2);
+        Disguise disguise = new Disguise("disguise2.png", tutorial);
+        addObject(disguise, getWidth() - 50, 50);
+        addObject(tutorial, 702, 65);
     }
     
     public void act() {
@@ -67,6 +73,7 @@ public class Stage3 extends Stages
         if (GameWorld.getHasKey()) {
             door.updateStatus(true);
         }
+
     }
     
     public static int getStageNum() {
