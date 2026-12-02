@@ -17,17 +17,31 @@ public class Anning extends Actor
     private int maxCooldown = 50;
     GreenfootImage anning = new GreenfootImage("anning.png");
     GreenfootImage anningTurn = new GreenfootImage("anning copy.png");
+    int newWidth = (int)(anning.getWidth() * 5);
+    int newHeight = (int)(anning.getHeight() * 5);
+    private int animTimer = 0;
     public Anning()
     {
-        GreenfootImage image = anning;
-        int newWidth = (int)(image.getWidth() * 5);
-        int newHeight = (int)(image.getHeight() * 5);
-        image.scale(newWidth, newHeight);
-        setImage(image);
+        anning.scale(newWidth, newHeight);
+        anningTurn.scale(newWidth, newHeight);
+        setImage(anning);
     }
     
     public void act()
     {
+        animTimer++;
+        if(animTimer >= 45)
+        {
+            if(getImage() == anning)
+            {
+                setImage(anningTurn);
+            }
+            else
+            {
+                setImage(anning);
+            }
+            animTimer = 0;
+        }
         fireCooldown--;
         
         if (fireCooldown <= 0)

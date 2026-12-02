@@ -21,6 +21,7 @@ public class Hilly extends Actor
     private boolean set = true;
     private World world;
     private SecurityCamera camera;
+    private int animTimer = 0;
     
     /**
      * Act - do whatever the Hilly wants to do. This method is called whenever
@@ -28,14 +29,27 @@ public class Hilly extends Actor
      */
     public Hilly()
     {
-        GreenfootImage image = hilly;
-        image.scale(width, height);
-        setImage(image);
+        hilly.scale(width, height);
+        hillyTurn.scale(width, height);
+        setImage(hilly);
         alarmSound = new GreenfootSound("alarm.wav");
         
     }
     public void act()
     {
+        animTimer++;
+        if(animTimer >= 30)
+        {
+            if(getImage() == hilly)
+            {
+                setImage(hillyTurn);
+            }
+            else
+            {
+                setImage(hilly);
+            }
+            animTimer = 0;
+        }
         if (set) {
             world = getWorld();
             camera = world.getObjects(SecurityCamera.class).get(0);
