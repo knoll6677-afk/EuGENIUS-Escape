@@ -26,6 +26,7 @@ public class Disguise extends Actor
         if(Greenfoot.isKeyDown("space"))
         {
             changeDisguise();
+            Greenfoot.delay(10);
         }
     }
     public void setDisguise(String imageName)

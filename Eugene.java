@@ -12,7 +12,7 @@ public class Eugene extends Actor
     private static boolean isInvincible;
     private static final int invincibilityTimer = 180;
     private static int currentTimer = 180;
-    private static String currentDisguise;
+    private static String currentDisguise = "None";
     private static int lastX;
     private static int lastY;
     private static GreenfootSound hurtSound;
@@ -23,6 +23,7 @@ public class Eugene extends Actor
     private GreenfootImage leftImg;
     private GreenfootImage rightImg;
     private static int level = 1;
+    private static boolean hasMoved = true;
     
     /**
      * Act - do whatever the fan wants to do. This method is called whenever
@@ -32,7 +33,6 @@ public class Eugene extends Actor
     public Eugene() {
         moveSpeed = 3;
         isInvincible = false;
-        currentDisguise = "None";
         
         idleImg = new GreenfootImage("eugene_idle.png");
         upImg = new GreenfootImage("eugene_up.png");
@@ -57,8 +57,8 @@ public class Eugene extends Actor
         handleMovement();
     }
     
-    public boolean getHasMoved() {
-        return lastX == getX() && lastY == getY();
+    public static boolean getHasMoved() {
+        return hasMoved;
     }
     
     public static boolean getInvincibility() {
@@ -79,6 +79,7 @@ public class Eugene extends Actor
     
     private void handleMovement() {
         boolean moving = false;
+        hasMoved = getX()-1 == lastX || getY()-1 == lastY;
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
             setImage(leftImg);
             moving = true;
@@ -152,9 +153,10 @@ public class Eugene extends Actor
         } else if (isTouching(Exit.class)) {
             if (GameWorld.getHasKey()) {
                 if (level == 1) {
+                    equipDisguise("disguise1.png");
                     Greenfoot.setWorld(new Stage2());
                 } else if (level == 2) {
-                    Greenfoot.setWorld(new Stage3());
+                    Greenfoot.setWorld(new Stage3Warning());
                 } else if (level == 3 && !GameWorld.getSecretStage()) {
                     GameWorld.triggerWin();
                     Stages.stop_music();
@@ -175,7 +177,11 @@ public class Eugene extends Actor
         currentDisguise = disguise;
     }
     
-    public void removeDisguise() {
+    public static void removeDisguise() {
         currentDisguise = "None";
+    }
+    
+    public static String getDisguise() {
+        return currentDisguise;
     }
 }

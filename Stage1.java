@@ -20,6 +20,7 @@ public class Stage1 extends Stages
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
         
+        Eugene.removeDisguise();
         spawnPlayer(50, 380);
         door = spawnExit(980, 380);
         a = spawnKey(500, 350);
@@ -45,8 +46,6 @@ public class Stage1 extends Stages
         addObject(new Wall(35, 85), 391, 230);
         addObject(new Wall(35, 85), 611, 247);
         addObject(new Wall(40, 50), 455, 430);
-        
-        //add objects
     }
     
     public void act() {

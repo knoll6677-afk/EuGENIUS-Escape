@@ -11,6 +11,7 @@ public class GameWorld extends World
     
     private static int hearts = 3;
     private static boolean hasKey = false;
+    public static Disguise disguise;
     /**
      * Constructor for objects of class GameWorld.
      * 
@@ -39,6 +40,11 @@ public class GameWorld extends World
     
     public static void setHearts() {
         hearts = 3;
+        
+        if (Eugene.getDisguise().equals("disguise1.png"))
+        {
+            hearts = 4;
+        }
     }
     
     public static int getHearts()
@@ -76,7 +82,7 @@ public class GameWorld extends World
     {
         int chance = Greenfoot.getRandomNumber(100);
         
-        if (chance < 100)
+        if (chance < 50)
         {
             return true;
         }
@@ -106,6 +112,12 @@ public class GameWorld extends World
     public void spawnRoamingFan(int x, int y) {
         RoamingFan fan = new RoamingFan();
         addObject(fan, x, y);
+    }
+    
+    public SecurityCamera spawnCamera(int x, int y, String direction) {
+        SecurityCamera camera = new SecurityCamera(direction);
+        addObject(camera, x, y);
+        return camera;
     }
     
     public void spawnHilly(int x, int y) {

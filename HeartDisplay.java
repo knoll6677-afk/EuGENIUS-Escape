@@ -14,16 +14,33 @@ public class HeartDisplay extends Actor
      */
     private GreenfootImage fullHeart = new GreenfootImage("heart_full.png");
     private GreenfootImage emptyHeart = new GreenfootImage("heart_empty.png");
-    private int maxHearts = 3;
+    private int maxHearts;
     private int heartSpacing = 5;
     
     public HeartDisplay()
     {
-        updateDisplay(3);
+        if (Eugene.getDisguise().equals("disguise1.png"))
+        {
+            updateDisplay(4);
+        }
+        
+        else
+        {
+            updateDisplay(3);
+        }
     }
     
     public void updateDisplay(int currentHearts)
     {
+        if (Eugene.getDisguise().equals("disguise1.png"))
+        {
+            maxHearts = 4;
+        }
+        
+        else
+        {
+            maxHearts = 3;
+        }
         int heartWidth = fullHeart.getWidth();
         int heartHeight = fullHeart.getHeight();
         int totalWidth = (heartWidth * maxHearts) + (heartSpacing * (maxHearts - 1));

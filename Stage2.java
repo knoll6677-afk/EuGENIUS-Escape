@@ -75,6 +75,12 @@ public class Stage2 extends Stages
         addObject(new Wall(40, 75), 929, 119);
         addObject(new Wall(40, 30), 129, 239);
         addObject(new Wall(40, 30), 209, 239);
+        
+        //add disguise
+        Disguise disguise = new Disguise();
+        GreenfootImage image = disguise.getImage();
+        image.scale(2 * image.getWidth(), 2 * image.getHeight());
+        addObject(disguise, getWidth() - 50, 50);
     }
     
     public void act() {
