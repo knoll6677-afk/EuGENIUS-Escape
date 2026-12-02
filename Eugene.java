@@ -153,16 +153,20 @@ public class Eugene extends Actor
         } else if (isTouching(Exit.class)) {
             if (GameWorld.getHasKey()) {
                 if (level == 1) {
+<<<<<<< HEAD
                     equipDisguise("disguise1.png");
                     Greenfoot.setWorld(new Stage2());
+=======
+                    Greenfoot.setWorld(new Stage2Msg());
+>>>>>>> 7e8c27009ab305fef838dae90e5836b2c48f72b0
                 } else if (level == 2) {
-                    Greenfoot.setWorld(new Stage3Warning());
+                    Greenfoot.setWorld(new Stage3Msg());
                 } else if (level == 3 && !GameWorld.getSecretStage()) {
                     GameWorld.triggerWin();
                     Stages.stop_music();
                     Greenfoot.playSound("win.mp3");
                 } else if (level == 3 && GameWorld.getSecretStage()) {
-                    Greenfoot.setWorld(new Secret());
+                    Greenfoot.setWorld(new SecretMsg());
                 } else {
                     GameWorld.triggerWin();
                     Stages.stop_music();

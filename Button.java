@@ -73,7 +73,7 @@ public class Button extends Actor
             setImage(buttonImg);
         }
         
-        if (action.equals("next"))
+        if (action.equals("next4") || action.equals("next1") || action.equals("next2") || action.equals("next3"))
         {
             GreenfootImage buttonImg = new GreenfootImage("button_rectangle_depth_gloss_yellow.png");           
             GreenfootImage textImg = new GreenfootImage("NEXT", 48, Color.WHITE, new Color(0, 0, 0, 0));
@@ -93,7 +93,7 @@ public class Button extends Actor
             if (state.equals("new_game"))
             {
                 MainMenu.stop_music();
-                Greenfoot.setWorld(new Stage1());
+                Greenfoot.setWorld(new Stage1Msg());
                 Stages.start_music();
             }
             
@@ -111,8 +111,20 @@ public class Button extends Actor
                 Greenfoot.setWorld(new MainMenu());
             }
             
-            if (state.equals("next")) {
+            if (state.equals("next1")) {
+                Greenfoot.setWorld(new Stage1());
+            }
+            
+            if (state.equals("next2")) {
+                Greenfoot.setWorld(new Stage2());
+            }
+            
+            if (state.equals("next3")) {
                 Greenfoot.setWorld(new Stage3());
+            }
+            
+            if (state.equals("next4")) {
+                Greenfoot.setWorld(new Secret());
             }
         }
     }

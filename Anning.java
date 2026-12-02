@@ -13,20 +13,41 @@ public class Anning extends Actor
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     
+<<<<<<< HEAD
     private int fireCooldown = 70;
     private int maxCooldown = 70;
     
+=======
+    private int fireCooldown = 50;
+    private int maxCooldown = 50;
+    GreenfootImage anning = new GreenfootImage("anning.png");
+    GreenfootImage anningTurn = new GreenfootImage("anning copy.png");
+    int newWidth = (int)(anning.getWidth() * 5);
+    int newHeight = (int)(anning.getHeight() * 5);
+    private int animTimer = 0;
+>>>>>>> 7e8c27009ab305fef838dae90e5836b2c48f72b0
     public Anning()
     {
-        GreenfootImage image = new GreenfootImage("hilly3.png");
-        int newWidth = (int)(image.getWidth() * 0.2);
-        int newHeight = (int)(image.getHeight() * 0.2);
-        image.scale(newWidth, newHeight);
-        setImage(image);
+        anning.scale(newWidth, newHeight);
+        anningTurn.scale(newWidth, newHeight);
+        setImage(anning);
     }
     
     public void act()
     {
+        animTimer++;
+        if(animTimer >= 45)
+        {
+            if(getImage() == anning)
+            {
+                setImage(anningTurn);
+            }
+            else
+            {
+                setImage(anning);
+            }
+            animTimer = 0;
+        }
         fireCooldown--;
         
         if (fireCooldown <= 0)

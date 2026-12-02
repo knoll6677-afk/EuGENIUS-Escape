@@ -26,8 +26,8 @@ public class Stage3 extends Stages
         a = spawnKey(625, 300);
         
         spawnHilly(500, 350);
-        spawnPatrolFan(410, 100);
-        spawnPatrolFan(590, 100);
+        spawnPatrolFan(420, 100);
+        spawnPatrolFan(500, 100);
         spawnPatrolFan(50, 200);
         spawnPatrolFan(950, 200);
         spawnRoamingFan(350, 400);
