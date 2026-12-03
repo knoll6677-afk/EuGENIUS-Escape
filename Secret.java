@@ -61,4 +61,9 @@ public class Secret extends Stages
             door.updateStatus(true);
         }
     }
+    
+    public static int getStageNum()
+    {
+        return 4;
+    }
 }

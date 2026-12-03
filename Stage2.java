@@ -78,9 +78,10 @@ public class Stage2 extends Stages
         
         //add disguise
         DisguiseTutorial tutorial = new DisguiseTutorial(1);
-        Disguise disguise = new Disguise("disguise1.png", tutorial);        
+        Disguise disguise = new Disguise("disguise1.png", tutorial, false, false);        
         addObject(disguise, getWidth() - 50, 50);
         addObject(tutorial, 702, 65);
+        spawnDisguisePickup();
     }
     
     public void act() {
@@ -93,4 +94,26 @@ public class Stage2 extends Stages
     public static int getStageNum() {
         return 1;
     }
+    private void spawnDisguisePickup()
+{
+    int randomX;
+    int randomY;
+
+    boolean validLocation = false;
+    int attempts = 0;
+
+    while (!validLocation && attempts < 100)
+    {
+        randomX = Greenfoot.getRandomNumber(getWidth() - 100) + 50;
+        randomY = Greenfoot.getRandomNumber(getHeight() - 100) + 50;
+
+        if (getObjectsAt(randomX, randomY, Wall.class).isEmpty())
+        {
+            validLocation = true;
+            addObject(new Disguise("disguise2.png", null, false, true), randomX, randomY);
+        }
+
+        attempts++;
+    }
+}
 }

@@ -33,7 +33,6 @@ public class Hilly extends Actor
         hillyTurn.scale(width, height);
         setImage(hilly);
         alarmSound = new GreenfootSound("alarm.wav");
-        
     }
     public void act()
     {
