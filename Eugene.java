@@ -9,6 +9,8 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 public class Eugene extends Actor
 {
     private static int moveSpeed;
+    private static final int normalSpeed = 3;
+    private static final int boostSpeed = 5;
     private static boolean isInvincible;
     private static final int invincibilityTimer = 180;
     private static int currentTimer = 180;
@@ -23,15 +25,15 @@ public class Eugene extends Actor
     private GreenfootImage leftImg;
     private GreenfootImage rightImg;
     private static int level = 1;
-    private static boolean hasMoved = true;
-    
+    private static boolean hasMoved = false;
+    private static boolean hasSecondDisguise = false;
     /**
      * Act - do whatever the fan wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     
     public Eugene() {
-        moveSpeed = 3;
+        moveSpeed = normalSpeed;
         isInvincible = false;
         
         idleImg = new GreenfootImage("eugene_idle.png");
@@ -79,7 +81,8 @@ public class Eugene extends Actor
     
     private void handleMovement() {
         boolean moving = false;
-        hasMoved = getX()-1 == lastX || getY()-1 == lastY;
+        int startingX = getX();
+        int startingY = getY();
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
             setImage(leftImg);
             moving = true;
@@ -136,6 +139,8 @@ public class Eugene extends Actor
         if(!moving) {
             setImage(idleImg);
         }
+        
+        hasMoved = (getX() != startingX || getY() != startingY);
     }
     
     public int checkCollisions() {
@@ -154,10 +159,8 @@ public class Eugene extends Actor
             if (GameWorld.getHasKey()) {
                 if (level == 1) {
                     equipDisguise("disguise1.png");
-                    Greenfoot.setWorld(new Stage2());
                     Greenfoot.setWorld(new Stage2Msg());
                 } else if (level == 2) {
-                    equipDisguise("disguise2.png");
                     Greenfoot.setWorld(new Stage3Msg());
                 } else if (level == 3 && !GameWorld.getSecretStage()) {
                     GameWorld.triggerWin();
@@ -165,7 +168,7 @@ public class Eugene extends Actor
                     Greenfoot.playSound("win.mp3");
                 } else if (level == 3 && GameWorld.getSecretStage()) {
                     Greenfoot.setWorld(new SecretMsg());
-                } else {
+                } else if (level == 4) {
                     GameWorld.triggerWin();
                     Stages.stop_music();
                     Greenfoot.playSound("win.mp3");
@@ -180,13 +183,42 @@ public class Eugene extends Actor
         }
         return 0;
     }
-    
+    public static void unlockSecondDisguise()
+    {
+        hasSecondDisguise = true;
+    }
+    public static boolean hasSecondDisguise()
+    {
+        return hasSecondDisguise;
+    }
     public void equipDisguise(String disguise) {
         currentDisguise = disguise;
     }
     
+    public static void setDisguise(String disguise) 
+    {
+        currentDisguise = disguise;
+        updateDisguiseEffects();
+    }
+    
+    private static void updateDisguiseEffects()
+    {
+        if (currentDisguise.equals("disguise2.png"))
+        {
+            moveSpeed = boostSpeed;
+        }
+        else
+        {
+            moveSpeed = normalSpeed;
+        }
+        
+        GameWorld.updateHearts();
+    }
+    
     public static void removeDisguise() {
+        hasSecondDisguise = false;
         currentDisguise = "None";
+        updateDisguiseEffects();
     }
     
     public static String getDisguise() {

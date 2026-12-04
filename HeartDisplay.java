@@ -19,20 +19,12 @@ public class HeartDisplay extends Actor
     
     public HeartDisplay()
     {
-        if (Eugene.getDisguise().equals("disguise1.png") || Eugene.getDisguise().equals("disguise2.png"))
-        {
-            updateDisplay(4);
-        }
-        
-        else
-        {
-            updateDisplay(3);
-        }
+        updateDisplay(3);
     }
     
     public void updateDisplay(int currentHearts)
     {
-        if (Eugene.getDisguise().equals("disguise1.png") || Eugene.getDisguise().equals("disguise2.png"))
+        if (Eugene.getDisguise().equals("disguise1.png"))
         {
             maxHearts = 4;
         }

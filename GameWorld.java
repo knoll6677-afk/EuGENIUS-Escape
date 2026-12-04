@@ -12,6 +12,7 @@ public class GameWorld extends World
     private static int hearts = 3;
     private static boolean hasKey = false;
     public static Disguise disguise;
+    private static int maxHearts = 3;
     /**
      * Constructor for objects of class GameWorld.
      * 
@@ -39,12 +40,14 @@ public class GameWorld extends World
     }
     
     public static void setHearts() {
-        hearts = 3;
+        maxHearts = 3;
         
-        if (Eugene.getDisguise().equals("disguise1.png") || Eugene.getDisguise().equals("disguise2.png"))
+        if (Eugene.getDisguise().equals("disguise1.png"))
         {
-            hearts = 4;
+            maxHearts = 4;
         }
+        
+        hearts = maxHearts;
     }
     
     public static int getHearts()
@@ -68,6 +71,20 @@ public class GameWorld extends World
         Greenfoot.playSound("hurt.wav");
     }
     
+    public static void updateHearts()
+    {
+        if (Eugene.getDisguise().equals("disguise1.png"))
+        {
+            maxHearts = 4;
+        }
+        else
+        {
+            maxHearts = 3;
+        }
+        
+        hearts = maxHearts;
+    }
+
     public static void triggerGameOver()
     {
         Greenfoot.setWorld(new GameOver());

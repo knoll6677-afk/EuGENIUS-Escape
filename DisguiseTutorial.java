@@ -41,11 +41,11 @@ public class DisguiseTutorial extends Actor
             image.setColor(new Color(45, 43, 105));
             image.fill();
             image.setColor(Color.WHITE);
-            image.drawLine(355, 45, 395, 45);
+            image.drawLine(350, 45, 395, 45);
             image.drawLine(395, 45, 385, 35);
             image.drawLine(395, 45, 385, 55);
-            image.setFont(new Font("Verdana", true, false, 22));
-            image.drawString("Blue. Press space to change.", 5, 55);
+            image.setFont(new Font("Verdana", true, false, 17));
+            image.drawString("Extra speed. Press space to change.", 5, 55);
             setImage(image);            
         }
     }

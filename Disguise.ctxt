@@ -1,16 +1,14 @@
 #BlueJ class context
 comment0.target=Disguise
 comment0.text=\r\n\ Write\ a\ description\ of\ class\ disguise\ here.\r\n\ \r\n\ @author\ (your\ name)\ \r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
-comment1.params=
-comment1.target=Disguise()
-comment2.params=startingImage\ tutorial
-comment2.target=Disguise(java.lang.String,\ DisguiseTutorial)
-comment3.params=
-comment3.target=void\ act()
-comment4.params=imageName
-comment4.target=void\ setDisguise(java.lang.String)
+comment1.params=startingImage\ tutorial\ canSwitch\ isPickup
+comment1.target=Disguise(java.lang.String,\ DisguiseTutorial,\ boolean,\ boolean)
+comment2.params=
+comment2.target=void\ act()
+comment3.params=imageName
+comment3.target=void\ setDisguise(java.lang.String)
+comment4.params=
+comment4.target=void\ changeDisguise()
 comment5.params=
-comment5.target=void\ changeDisguise()
-comment6.params=
-comment6.target=java.lang.String\ getDisguiseType()
-numComments=7
+comment5.target=java.lang.String\ getDisguiseType()
+numComments=6
