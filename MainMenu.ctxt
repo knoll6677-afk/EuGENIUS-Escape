@@ -10,6 +10,4 @@ comment3.params=
 comment3.target=void\ stop_music()
 comment4.params=
 comment4.target=void\ act()
-comment5.params=
-comment5.target=void\ stopped()
-numComments=6
+numComments=5
