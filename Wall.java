@@ -21,8 +21,7 @@ public class Wall extends Actor
     public void setSize(int width, int height)
     {
         GreenfootImage img = new GreenfootImage(width, height);
-        img.setColor(new Color(255, 0, 0, 50));
-        //img.setTransparency(0);
+        img.setTransparency(0);
         img.fill();
         
         setImage(img);
