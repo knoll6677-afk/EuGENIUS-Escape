@@ -30,6 +30,7 @@ public class MainMenu extends GameWorld
     
     public void started()
     {
+        bgMusic.stop();
         bgMusic.playLoop();
     }
     
@@ -43,8 +44,11 @@ public class MainMenu extends GameWorld
         if (!bgMusic.isPlaying() && numberOfObjects() == 3)
         { 
             bgMusic.play();
-        } else {
-            stop_music();
         }
+    }
+    
+    public void stopped()
+    {
+        bgMusic.stop();
     }
 }

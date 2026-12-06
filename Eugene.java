@@ -79,59 +79,69 @@ public class Eugene extends Actor
         boolean moving = false;
         int startingX = getX();
         int startingY = getY();
+        lastX = getX();
+        lastY = getY();
+        int dx = 0;
+        int dy = 0;
         if (Greenfoot.isKeyDown("a") || Greenfoot.isKeyDown("left")) {
+            dx -= moveSpeed;
             setImage(leftImg);
             moving = true;
-            for (int i = 0; i < moveSpeed; i++) 
-            {
-                lastX = getX();
-                setLocation(getX() - 1, getY());
-                
-                if (checkCollisions() == 2) {
-                    setLocation(lastX, getY());
-                    break;
-                }
-            }
         }
         if (Greenfoot.isKeyDown("d") || Greenfoot.isKeyDown("right")) {
+            dx += moveSpeed;
             setImage(rightImg);
             moving = true;
-            for (int i = 0; i < moveSpeed; i++)
-            {
-                lastX = getX();
-                setLocation(getX() + 1, getY()); 
-                if (checkCollisions() == 2) {
-                    setLocation(lastX, getY());
-                    break;
-                }
-            }
         }
         if (Greenfoot.isKeyDown("w") || Greenfoot.isKeyDown("up")) {
+            dy -= moveSpeed;
             setImage(upImg);
             moving = true;
-            for (int i = 0; i < moveSpeed; i++)
-            {
-                lastY = getY();
-                setLocation(getX(), getY() - 1);
-                if (checkCollisions() == 2) {
-                    setLocation(getX(), lastY);
-                    break;
-                }
-            }
         }
         if (Greenfoot.isKeyDown("s") || Greenfoot.isKeyDown("down")) {
+            dy += moveSpeed;
             setImage(downImg);
             moving = true;
-            for (int i = 0; i < moveSpeed; i++)
+        }
+        
+        for (int i = 0; i < Math.abs(dx); i++)
+        {
+            if (dx > 0)
             {
-                lastY = getY();
-                setLocation(getX(), getY() + 1);
-                if (checkCollisions() == 2) {
-                    setLocation(getX(), lastY);
-                    break;
-                }
+                setLocation(getX() + 1, getY());
+            }
+            
+            else if (dx < 0)
+            {
+                setLocation(getX() - 1, getY());
+            }
+            
+            if (checkCollisions() == 2)
+            {
+                setLocation(startingX, getY());
+                break;
             }
         }
+        
+        for (int i = 0; i < Math.abs(dy); i++)
+        {
+            if (dy > 0)
+            {
+                setLocation(getX(), getY() + 1);
+            }
+            
+            else if (dy < 0)
+            {
+                setLocation(getX(), getY() - 1);
+            }
+            
+            if (checkCollisions() == 2)
+            {
+                setLocation(getX(), startingY);
+                break;
+            }
+        }
+        
         if(!moving) {
             setImage(idleImg);
         }

@@ -45,7 +45,7 @@ public class Stage1 extends Stages
         addObject(new Wall(90, 100), 48, 210);
         addObject(new Wall(35, 85), 391, 230);
         addObject(new Wall(35, 85), 611, 247);
-        addObject(new Wall(40, 50), 455, 430);
+        addObject(new Wall(30, 30), 452, 427);
     }
     
     public void act() {

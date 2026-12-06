@@ -44,12 +44,12 @@ public class Stage2 extends Stages
         Eugene.setLevel(2);
         
         //add collisions
-        addObject(new Wall(35, 75), 369, 480);
-        addObject(new Wall(35, 75), 691, 232);
-        addObject(new Wall(35, 75), 385, 203);
-        addObject(new Wall(35, 75), 94, 290);
-        addObject(new Wall(35, 75), 544, 549);
-        addObject(new Wall(35, 75), 691, 577);
+        addObject(new Wall(35, 50), 369, 470);
+        addObject(new Wall(35, 50), 691, 222);
+        addObject(new Wall(35, 50), 385, 193);
+        addObject(new Wall(35, 50), 94, 280);
+        addObject(new Wall(35, 50), 544, 539);
+        addObject(new Wall(35, 50), 691, 567);
         addObject(new Wall(120, 30), 340, 354);
         addObject(new Wall(120, 30), 126, 350);
         addObject(new Wall(85, 65), 132, 577);
@@ -79,13 +79,14 @@ public class Stage2 extends Stages
         addObject(new Wall(40, 75), 929, 119);
         addObject(new Wall(40, 30), 129, 239);
         addObject(new Wall(40, 30), 209, 239);
+        addObject(new Wall(25, 350), 482, 439);
+        addObject(new Wall(25, 150), 485, 105);
         
         //add disguise
         DisguiseTutorial tutorial = new DisguiseTutorial(1);
         Disguise disguise = new Disguise("disguise1.png", tutorial);        
         addObject(disguise, getWidth() - 50, 50);
         addObject(tutorial, 702, 65);
-        ///spawnDisguisePickup();
     }
     
     public void act() {
@@ -98,28 +99,4 @@ public class Stage2 extends Stages
     public static int getStageNum() {
         return 1;
     }
-    /*
-    private void spawnDisguisePickup()
-    {
-        int randomX;
-        int randomY;
-    
-        boolean validLocation = false;
-        int attempts = 0;
-    
-        while (!validLocation && attempts < 100)
-        {
-            randomX = Greenfoot.getRandomNumber(getWidth() - 100) + 50;
-            randomY = Greenfoot.getRandomNumber(getHeight() - 100) + 50;
-    
-            if (getObjectsAt(randomX, randomY, Wall.class).isEmpty() && getObjectsAt(randomX, randomY, DisguiseTutorial.class).isEmpty())
-            {
-                validLocation = true;
-                addObject(new Disguise("disguise2.png", null, false, true), randomX, randomY);
-            }
-    
-            attempts++;
-        }
-    }
-    */
 }
