@@ -19,7 +19,16 @@ public class DisguiseSelection extends GameWorld
         bg.scale(getWidth(), getHeight());
         setBackground(bg);
         
-        addObject(new Button("choose1"), 258, 604);
-        addObject(new Button("choose2"), 736, 604);
+        if (Eugene.getLevel() == 2)
+        {
+            addObject(new Button("choose1"), 258, 604);
+            addObject(new Button("choose2"), 736, 604);
+        }
+        
+        else if (Eugene.getLevel() == 3)
+        {
+            addObject(new Button("choose3"), 258, 604);
+            addObject(new Button("choose4"), 736, 604);
+        }
     }
 }

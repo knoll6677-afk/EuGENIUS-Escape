@@ -85,7 +85,7 @@ public class Button extends Actor
             setImage(buttonImg);
         }
         
-        if (action.equals("choose1") || action.equals("choose2"))
+        if (action.equals("choose1") || action.equals("choose2") || action.equals("choose3") || action.equals("choose4"))
         {
             GreenfootImage buttonImg = new GreenfootImage("button_rectangle_depth_gloss_red.png");
             GreenfootImage textImg = new GreenfootImage("CHOOSE", 48, Color.WHITE, new Color(0, 0, 0, 0));
@@ -147,6 +147,16 @@ public class Button extends Actor
             if (state.equals("choose2")) {
                 Eugene.setDisguise("disguise2.png");
                 Greenfoot.setWorld(new Stage3Msg());
+            }
+            
+            if (state.equals("choose3")) {
+                Eugene.setDisguise("disguise1.png");
+                Greenfoot.setWorld(new SecretMsg());
+            }
+            
+            if (state.equals("choose4")) {
+                Eugene.setDisguise("disguise2.png");
+                Greenfoot.setWorld(new SecretMsg());
             }
         }
     }

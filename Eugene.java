@@ -75,6 +75,11 @@ public class Eugene extends Actor
         level = num;
     }
     
+    public static int getLevel()
+    {
+        return level;
+    }
+    
     private void handleMovement() {
         boolean moving = false;
         int startingX = getX();
@@ -173,7 +178,7 @@ public class Eugene extends Actor
                     Stages.stop_music();
                     Greenfoot.playSound("win.mp3");
                 } else if (level == 3 && GameWorld.getSecretStage()) {
-                    Greenfoot.setWorld(new SecretMsg());
+                    Greenfoot.setWorld(new DisguiseSelection());
                 } else if (level == 4) {
                     GameWorld.triggerWin();
                     Stages.stop_music();
