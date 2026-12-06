@@ -129,6 +129,11 @@ public class GameWorld extends World
         addObject(fan, x, y);
     }
     
+    public void spawnPatrolFanDirected(int x, int y, String preset) {
+        PatrolFan fan = new PatrolFan(preset);
+        addObject(fan, x, y);
+    }
+    
     public void spawnRoamingFan(int x, int y) {
         RoamingFan fan = new RoamingFan();
         addObject(fan, x, y);
@@ -143,6 +148,11 @@ public class GameWorld extends World
     public void spawnHilly(int x, int y) {
         Hilly boss = new Hilly();
         addObject(boss, x, y);
+    }
+    
+    public void spawnDoor(int x, int y) {
+        Door pass = new Door();
+        addObject(pass, x, y);
     }
     
     public Exit spawnExit(int x, int y) {

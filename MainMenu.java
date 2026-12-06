@@ -40,14 +40,11 @@ public class MainMenu extends GameWorld
     
     public void act()
     {
-        if (!bgMusic.isPlaying())
-        {
+        if (!bgMusic.isPlaying() && numberOfObjects() == 3)
+        { 
             bgMusic.play();
+        } else {
+            stop_music();
         }
-    }
-    
-    public void stopped()
-    {
-        bgMusic.stop();
     }
 }

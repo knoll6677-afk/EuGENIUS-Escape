@@ -24,16 +24,20 @@ public class Stage2 extends Stages
         door = spawnExit(800, 650);
         a = spawnKey(850, 180);
         
+        spawnDoor(485, 220);
+        spawnDoor(485, 665);
+        
         spawnPatrolFan(250, 300);
-        spawnPatrolFan(450, 500);
-        spawnPatrolFan(920, 250);
+        spawnPatrolFanDirected(450, 500, "up");
+        spawnPatrolFanDirected(920, 250, "right");
         spawnPatrolFan(150, 400);
         spawnPatrolFan(200, 550);
-        spawnPatrolFan(750, 250);
+        spawnPatrolFanDirected(750, 250, "right");
         spawnPatrolFan(140, 500);
         spawnPatrolFan(300, 200);
-        spawnPatrolFan(400, 670);
-        spawnPatrolFan(450, 250);
+        spawnPatrolFanDirected(400, 670, "right");
+        spawnPatrolFanDirected(450, 250, "up");
+        spawnPatrolFanDirected(570, 220, "up");
         
         GameWorld.setHearts();
         GameWorld.setHasKey(false);

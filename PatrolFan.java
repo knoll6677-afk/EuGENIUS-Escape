@@ -8,11 +8,13 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class PatrolFan extends Fan
 {
-    private int startX;
-    private int endX;
-    private boolean movingRight;
+    private String preset;
+    private int orientation;
+    private int start;
+    private int end;
+    private int old;
+    private boolean positive;
     private boolean set;
-    private int oldX;
     
     public PatrolFan() {
         GreenfootImage img = new GreenfootImage("patrol_fan.png");
@@ -20,6 +22,20 @@ public class PatrolFan extends Fan
         setImage(img);
         baseSpeed = 2;
         set = true;
+        orientation = Greenfoot.getRandomNumber(2);
+    }
+    
+    public PatrolFan(String preset) {
+        GreenfootImage img = new GreenfootImage("patrol_fan.png");
+        img.scale(20, 50); // Optional: resize before applying
+        setImage(img);
+        baseSpeed = 2;
+        set = true;
+        if (preset.equals("right")) {
+            orientation = 0;
+        } else if (preset.equals("up")) {
+            orientation = 1;
+        }
     }
     
     /**
@@ -30,43 +46,82 @@ public class PatrolFan extends Fan
     {
         if (set) {
             set = false;
-            startX = getX();
-            if (startX + 200 >= getWorld().getWidth()) {
-                endX = startX - 200;
-                movingRight = false;
+            if (orientation == 0) {
+                start = getX();
+                if (start + 200 >= getWorld().getWidth()) {
+                    end = start - 200;
+                    positive = false;
+                } else {
+                    end = start + 200;
+                    positive = true;
+                }
             } else {
-                endX = startX + 200;
-                movingRight = true;
+                start = getY();
+                if (start + 200 >= getWorld().getHeight()) {
+                    end = start - 200;
+                    positive = false;
+                } else {
+                    end = start + 200;
+                    positive = true;
+                }
             }
         }
         if (getWorld() != null) {
             calculatePatrolPath();
             if (checkCollisions() == 2) {
-                if (startX > endX) {
-                    endX = getX()+2;
-                    setLocation(getX()+2, getY());
-                    movingRight = true;
+                if (orientation == 0) {
+                    if (start > end) {
+                        end = getX()+2;
+                        setLocation(getX()+2, getY());
+                        positive = true;
+                    } else {
+                        positive = false;
+                        end = getX()-2;
+                        setLocation(getX()-2, getY());
+                    }
                 } else {
-                    movingRight = false;
-                    endX = getX()-2;
-                    setLocation(getX()-2, getY());
+                    if (start > end) {
+                        end = getY()+2;
+                        setLocation(getX(), getY()+2);
+                        positive = true;
+                    } else {
+                        positive = false;
+                        end = getY()-2;
+                        setLocation(getX(), getY()-2);
+                    }
                 }
             }
         }
     }
     
     public void calculatePatrolPath() {
-        if (movingRight) {
-            oldX = getX();
-            setLocation(getX()+baseSpeed, getY());
-            if (getX() == endX || getX() == startX) {
-                movingRight = false;
+        if (orientation == 0) {
+            if (positive) {
+                old = getX();
+                setLocation(getX()+baseSpeed, getY());
+                if (getX() == end || getX() == start) {
+                    positive = false;
+                }
+            } else {
+                old = getX();
+                setLocation(getX()-baseSpeed, getY());
+                if (getX() == end || getX() == start) {
+                    positive = true;
+                }
             }
         } else {
-            oldX = getX();
-            setLocation(getX()-baseSpeed, getY());
-            if (getX() == endX || getX() == startX) {
-                movingRight = true;
+            if (positive) {
+                old = getY();
+                setLocation(getX(), getY()+baseSpeed);
+                if (getY() == end || getY() == start) {
+                    positive = false;
+                }
+            } else {
+                old = getY();
+                setLocation(getX(), getY()-baseSpeed);
+                if (getY() == end || getY() == start) {
+                    positive = true;
+                }
             }
         }
     }

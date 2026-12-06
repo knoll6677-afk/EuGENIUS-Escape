@@ -170,6 +170,12 @@ public class Eugene extends Actor
                     Greenfoot.playSound("win.mp3");
                 }
             }
+        } else if (isTouching(Door.class)) {
+            if (getX() == 484) {
+                setLocation(getX()+50, getY());
+            } else if (getX() == 486) {
+                setLocation(getX()-50, getY());
+            }
         }
         return 0;
     }
