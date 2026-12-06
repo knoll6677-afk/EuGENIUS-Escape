@@ -80,6 +80,7 @@ public class Stage3 extends Stages
         }
         
         GameWorld.setHearts();
+        
         addObject(disguise, getWidth()-50, 50);
         addObject(tutorial, 702, 65);
     }

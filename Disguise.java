@@ -25,17 +25,8 @@ public class Disguise extends Actor
     public void setDisguise(String imageName)
     {
         currentDisguise = imageName;
-
         GreenfootImage image = new GreenfootImage(imageName);
-        if (currentDisguise.equals("disguise1.png"))
-        {
-            image.scale(image.getWidth() * 2, image.getHeight() * 2);
-        }
-        else
-        {
-            image.scale((int) (image.getWidth() * 1.5), (int) (image.getHeight() * 1.5));
-        }
-
+        image.scale(image.getWidth() * 2, image.getHeight() * 2);
         setImage(image);
     }
     public String getDisguiseType()
