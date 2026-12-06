@@ -26,7 +26,6 @@ public class Eugene extends Actor
     private GreenfootImage rightImg;
     private static int level = 1;
     private static boolean hasMoved = false;
-    private static boolean hasSecondDisguise = false;
     /**
      * Act - do whatever the fan wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
@@ -49,9 +48,6 @@ public class Eugene extends Actor
         idleImg.scale((int) (idleImg.getWidth() * 1.5), (int) (idleImg.getHeight() * 1.5));
         
         setImage(idleImg);
-        
-        //hurtSound = new GreenfootSound("background.mp3");
-        //pickupSound = new GreenfootSound("background.mp3");
     }
     
     public void act()
@@ -161,7 +157,7 @@ public class Eugene extends Actor
                     equipDisguise("disguise1.png");
                     Greenfoot.setWorld(new Stage2Msg());
                 } else if (level == 2) {
-                    Greenfoot.setWorld(new Stage3Msg());
+                    Greenfoot.setWorld(new DisguiseSelection());
                 } else if (level == 3 && !GameWorld.getSecretStage()) {
                     GameWorld.triggerWin();
                     Stages.stop_music();
@@ -177,14 +173,7 @@ public class Eugene extends Actor
         }
         return 0;
     }
-    public static void unlockSecondDisguise()
-    {
-        hasSecondDisguise = true;
-    }
-    public static boolean hasSecondDisguise()
-    {
-        return hasSecondDisguise;
-    }
+
     public void equipDisguise(String disguise) {
         currentDisguise = disguise;
     }
@@ -210,7 +199,6 @@ public class Eugene extends Actor
     }
     
     public static void removeDisguise() {
-        hasSecondDisguise = false;
         currentDisguise = "None";
         updateDisguiseEffects();
     }

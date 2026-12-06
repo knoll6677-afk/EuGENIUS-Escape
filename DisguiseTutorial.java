@@ -44,8 +44,8 @@ public class DisguiseTutorial extends Actor
             image.drawLine(350, 45, 395, 45);
             image.drawLine(395, 45, 385, 35);
             image.drawLine(395, 45, 385, 55);
-            image.setFont(new Font("Verdana", true, false, 17));
-            image.drawString("Extra speed. Press space to change.", 5, 55);
+            image.setFont(new Font("Verdana", true, false, 22));
+            image.drawString("+1 Speed. Faster moves.", 5, 55);
             setImage(image);            
         }
     }

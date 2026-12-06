@@ -11,6 +11,8 @@ public class Stage3 extends Stages
     private Exit door;
     private Key a;
     private SecurityCamera camera;
+    private DisguiseTutorial tutorial;
+    private Disguise disguise;
     /**
      * Constructor for objects of class Stage3.
      * 
@@ -34,7 +36,6 @@ public class Stage3 extends Stages
         spawnRoamingFan(650, 400);
         camera = spawnCamera(390, 300, "right");
         
-        GameWorld.setHearts();
         GameWorld.setHasKey(false);
         Eugene.setLevel(3);
         
@@ -62,9 +63,23 @@ public class Stage3 extends Stages
         addObject(new Wall(20, 90), 110, 64);
         addObject(new Wall(80, 80), 501, 348);
         
-        DisguiseTutorial tutorial = new DisguiseTutorial(2);
-        Disguise disguise = new Disguise("disguise2.png", tutorial, true, false);
+        if (Eugene.getDisguise().equals("disguise2.png"))
+        {
+            Eugene.setDisguise("disguise2.png");
+            
+            tutorial = new DisguiseTutorial(2);
+            disguise = new Disguise("disguise2.png", tutorial);
+        }
         
+        else
+        {
+            Eugene.setDisguise("disguise1.png");
+            
+            tutorial = new DisguiseTutorial(1);
+            disguise = new Disguise("disguise1.png", tutorial);
+        }
+        
+        GameWorld.setHearts();
         addObject(disguise, getWidth()-50, 50);
         addObject(tutorial, 702, 65);
     }
@@ -74,7 +89,6 @@ public class Stage3 extends Stages
         if (GameWorld.getHasKey()) {
             door.updateStatus(true);
         }
-
     }
     
     public static int getStageNum() {

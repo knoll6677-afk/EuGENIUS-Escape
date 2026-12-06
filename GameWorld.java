@@ -9,7 +9,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
 public class GameWorld extends World
 {
     
-    private static int hearts = 3;
+    private static int hearts;
     private static boolean hasKey = false;
     public static Disguise disguise;
     private static int maxHearts = 3;
@@ -82,7 +82,10 @@ public class GameWorld extends World
             maxHearts = 3;
         }
         
-        hearts = maxHearts;
+        if (hearts > maxHearts)
+        {
+            hearts = maxHearts;
+        }
     }
 
     public static void triggerGameOver()
