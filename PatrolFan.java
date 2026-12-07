@@ -8,13 +8,14 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class PatrolFan extends Fan
 {
-    private String preset;
+    
     private int orientation;
     private int start;
     private int end;
     private int old;
     private boolean positive;
     private boolean set;
+    private String preset;
     
     public PatrolFan() {
         GreenfootImage img = new GreenfootImage("patrol_fan.png");
@@ -66,6 +67,7 @@ public class PatrolFan extends Fan
                 }
             }
         }
+        
         if (getWorld() != null) {
             calculatePatrolPath();
             if (checkCollisions() == 2) {

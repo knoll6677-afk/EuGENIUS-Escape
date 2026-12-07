@@ -1,9 +1,34 @@
 #Greenfoot project file
-class.Anning.image=hilly3.png
-class.CrowdFan.image=woman01.png
-class.Eugene.image=man01.png
+class.Anning.image=anning.png
+class.Barricade.image=barricade.png
+class.Button.image=button_rectangle_depth_gloss_yellow.png
+class.ControlDesc.image=controls2.png
+class.CrowdFan.image=crowd_fan.png
+class.Disguise.image=disguise1.png
+class.DisguiseSelection.image=disguiseselection.png
+class.DisguiseTutorial.image=disguise2.png
+class.Door.image=whiteDoor.png
+class.Eugene.image=eugene_idle.png
+class.Exit.image=exit.png
+class.GameOver.image=014.png
+class.HeartDisplay.image=heart_full.png
+class.Hilly.image=hilly3.png
+class.Key.image=key.png
+class.MainMenu.image=main_menu.png
+class.MazeWall.image=maze_wall.png
+class.PatrolFan.image=patrol_fan.png
+class.RoamingFan.image=roaming_fan.png
+class.Secret.image=secret_level.jpg
+class.SecretMsg.image=secretmsg.png
+class.SecurityCamera.image=camera.png
 class.Stage1.image=concert_hall.jpg
+class.Stage1Msg.image=stage1msg.png
 class.Stage2.image=rooms-composed.png
+class.Stage2Msg.image=stage2msg.png
+class.Stage3.image=casino.png
+class.Stage3Msg.image=stage3msg.png
+class.ThumbsDown.image=thumbs_down.png
+class.Win.image=win3.png
 dependency1.from=GameWorld
 dependency1.to=Disguise
 dependency1.type=UsesDependency
@@ -286,11 +311,19 @@ dependency93.type=UsesDependency
 dependency94.from=Key
 dependency94.to=Eugene
 dependency94.type=UsesDependency
+<<<<<<< HEAD
 editor.fx.0.height=0
 editor.fx.0.width=0
 editor.fx.0.x=0
 editor.fx.0.y=0
 height=1039
+=======
+editor.fx.0.height=1048
+editor.fx.0.width=1936
+editor.fx.0.x=-1928
+editor.fx.0.y=-8
+height=1048
+>>>>>>> e356fb5dbda7723920accd07c20b8a176642015a
 package.numDependencies=94
 package.numTargets=34
 project.charset=UTF-8
@@ -548,5 +581,9 @@ target9.y=0
 version=3.1.0
 width=1936
 world.lastInstantiated=MainMenu
+<<<<<<< HEAD
 xPosition=0
+=======
+xPosition=1528
+>>>>>>> e356fb5dbda7723920accd07c20b8a176642015a
 yPosition=0

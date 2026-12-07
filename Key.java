@@ -8,11 +8,9 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Key extends Actor
 {
-    /**
-     * Act - do whatever the key wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
-    GreenfootImage key = new GreenfootImage("key.png");
+    
+    private GreenfootImage key = new GreenfootImage("key.png");
+    
     public Key()
     {
         GreenfootImage image = key;
@@ -20,6 +18,12 @@ public class Key extends Actor
         setImage(image);
         GameWorld.setHasKey(false);
     }
+    
+    /**
+     * Act - do whatever the key wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
+    
     public void act()
     {
         checkCollisions();

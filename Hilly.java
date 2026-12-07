@@ -8,25 +8,24 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Hilly extends Actor
 {
+    
     private int cameraStateTimer = 100;
     private int defaultTimer = 100;
-    private static boolean scan;
-    private static GreenfootSound alarmSound;
-    GreenfootImage hilly = new GreenfootImage("hilly3.png");
-    GreenfootImage hillyTurn = new GreenfootImage("hilly3 copy.png");
-    private int width = (int)(hilly.getWidth() * 0.25);
-    private int height = (int)(hilly.getWidth() * 0.25);
+    private int animTimer = 0;
     private int eugeneX;
     private int eugeneY;
+    private static boolean scan;
     private boolean set = true;
+    
+    private static GreenfootSound alarmSound;
+    private GreenfootImage hilly = new GreenfootImage("hilly3.png");
+    private GreenfootImage hillyTurn = new GreenfootImage("hilly3 copy.png");
+    private int width = (int)(hilly.getWidth() * 0.25);
+    private int height = (int)(hilly.getWidth() * 0.25);
+    
     private World world;
     private SecurityCamera camera;
-    private int animTimer = 0;
     
-    /**
-     * Act - do whatever the Hilly wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
     public Hilly()
     {
         hilly.scale(width, height);
@@ -34,6 +33,12 @@ public class Hilly extends Actor
         setImage(hilly);
         alarmSound = new GreenfootSound("alarm.wav");
     }
+    
+    /**
+     * Act - do whatever the Hilly wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
+    
     public void act()
     {
         animTimer++;

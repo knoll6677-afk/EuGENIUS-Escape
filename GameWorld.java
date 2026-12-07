@@ -13,10 +13,12 @@ public class GameWorld extends World
     private static boolean hasKey = false;
     public static Disguise disguise;
     private static int maxHearts = 3;
+    
     /**
      * Constructor for objects of class GameWorld.
      * 
      */
+    
     public GameWorld()
     {    
         // Create a new world with 600x400 cells with a cell size of 1x1 pixels.
@@ -55,16 +57,6 @@ public class GameWorld extends World
         return hearts;
     }
     
-    public static boolean getHasKey()
-    {
-        return hasKey;
-    }
-    
-    public static void setHasKey(boolean state)
-    {
-        hasKey = state;
-    }
-    
     public static void loseHearts()
     {
         hearts -= 1;
@@ -86,6 +78,16 @@ public class GameWorld extends World
         {
             hearts = maxHearts;
         }
+    }
+    
+    public static boolean getHasKey()
+    {
+        return hasKey;
+    }
+    
+    public static void setHasKey(boolean state)
+    {
+        hasKey = state;
     }
 
     public static void triggerGameOver()

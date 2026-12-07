@@ -8,12 +8,15 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Stage1 extends Stages
 {
+    
     private Exit door;
     private Key a;
+    
     /**
      * Constructor for objects of class Stage1.
      * 
      */
+    
     public Stage1()
     {    
         GreenfootImage bg = new GreenfootImage("concert_hall.jpg");

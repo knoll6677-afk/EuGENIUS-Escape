@@ -13,6 +13,7 @@ public class SecretMsg extends GameWorld
      * Constructor for objects of class SecretMsg.
      * 
      */
+    
     public SecretMsg() {
         GreenfootImage bg = new GreenfootImage("secretmsg.png");
         bg.scale(getWidth(), getHeight());

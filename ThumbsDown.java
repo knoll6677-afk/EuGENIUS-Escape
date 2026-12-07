@@ -8,10 +8,6 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class ThumbsDown extends Actor
 {
-    /**
-     * Act - do whatever the ThumbsDown wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
     
     private int speed = 5; 
 
@@ -20,6 +16,11 @@ public class ThumbsDown extends Actor
         GreenfootImage image = new GreenfootImage("thumbs_down.png");
         setImage(image);
     }
+    
+    /**
+     * Act - do whatever the ThumbsDown wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
     
     public void act()
     {

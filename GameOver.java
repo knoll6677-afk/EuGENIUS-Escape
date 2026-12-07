@@ -8,10 +8,12 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class GameOver extends GameWorld
 {
+    
     /**
      * Constructor for objects of class GameOver.
      * 
      */
+    
     public GameOver()
     {
         GreenfootImage bg = new GreenfootImage("014.png");

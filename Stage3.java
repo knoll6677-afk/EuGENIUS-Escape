@@ -8,15 +8,18 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Stage3 extends Stages
 {
+    
     private Exit door;
     private Key a;
     private SecurityCamera camera;
     private DisguiseTutorial tutorial;
     private Disguise disguise;
+    
     /**
      * Constructor for objects of class Stage3.
      * 
      */
+    
     public Stage3()
     {
         GreenfootImage bg = new GreenfootImage("casino.png");

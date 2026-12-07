@@ -8,11 +8,14 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Secret extends Stages
 {
+    
+    private Exit door;
+    
     /**
      * Constructor for objects of class Secret.
      * 
      */
-    private Exit door = spawnExit(980, 97);
+    
     public Secret()
     {
         GreenfootImage bg = new GreenfootImage("secret_level.jpg");
@@ -26,6 +29,7 @@ public class Secret extends Stages
         addObject(new Key(), 535, 161);
         spawnPlayer(162, 660);
         addObject(new Anning(), 533, 336);
+        door = spawnExit(980, 97);
         
         //add fans
         addObject(new RoamingFan(), 904, 305);

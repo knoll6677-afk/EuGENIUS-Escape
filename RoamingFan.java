@@ -8,10 +8,11 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class RoamingFan extends Fan
 {
-    private boolean set;
+    
     private int direction;
     private int worldHeight;
     private int worldWidth;
+    private boolean set;
     
     public RoamingFan() {
         GreenfootImage img = new GreenfootImage("roaming_fan.png");

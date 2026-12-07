@@ -15,7 +15,7 @@ public class ControlDesc extends GameWorld
      */
     public ControlDesc()
     {
-        GreenfootImage bg = new GreenfootImage("controls.png");
+        GreenfootImage bg = new GreenfootImage("controls2.png");
         bg.scale(getWidth(), getHeight());
         setBackground(bg);        
         
