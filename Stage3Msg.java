@@ -13,6 +13,7 @@ public class Stage3Msg extends GameWorld
      * Constructor for objects of class Stage3Warning.
      * 
      */
+    
     public Stage3Msg()
     {
         GreenfootImage bg = new GreenfootImage("stage3msg.png");

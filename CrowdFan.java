@@ -8,6 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class CrowdFan extends Fan
 {
+    
     private int oldX;
     private int oldY;
     

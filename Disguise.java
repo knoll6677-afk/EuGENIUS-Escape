@@ -8,20 +8,24 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Disguise extends Actor
 {
+    
+    private boolean canSwitch; 
+    private boolean spaceWasDown;
+    private boolean isPickup;
+    private String currentDisguise;
+    private DisguiseTutorial tutorial;
+    
     /**
      * Act - do whatever the disguise wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
-    private String currentDisguise;
-    private DisguiseTutorial tutorial;
-    private boolean canSwitch; 
-    private boolean spaceWasDown;
-    private boolean isPickup;
+    
     public Disguise(String startingImage, DisguiseTutorial tutorial)
     {
         this.tutorial = tutorial;
         setDisguise(startingImage);
     }
+    
     public void setDisguise(String imageName)
     {
         currentDisguise = imageName;
@@ -29,6 +33,7 @@ public class Disguise extends Actor
         image.scale(image.getWidth() * 2, image.getHeight() * 2);
         setImage(image);
     }
+    
     public String getDisguiseType()
     {
         return currentDisguise;

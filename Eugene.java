@@ -8,15 +8,22 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Eugene extends Actor
 {
-    private static int moveSpeed;
+    
     private static final int normalSpeed = 3;
     private static final int boostSpeed = 5;
-    private static boolean isInvincible;
+    private static int moveSpeed;
+    
     private static final int invincibilityTimer = 180;
     private static int currentTimer = 180;
-    private static String currentDisguise = "None";
+    
+    private static int level = 1;
+    
     private static int lastX;
     private static int lastY;
+    private static boolean hasMoved = false;
+    
+    private static String currentDisguise = "None";
+    
     private static GreenfootSound hurtSound;
     private static GreenfootSound pickupSound;
     private GreenfootImage idleImg;
@@ -24,16 +31,9 @@ public class Eugene extends Actor
     private GreenfootImage downImg;
     private GreenfootImage leftImg;
     private GreenfootImage rightImg;
-    private static int level = 1;
-    private static boolean hasMoved = false;
-    /**
-     * Act - do whatever the fan wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
     
     public Eugene() {
         moveSpeed = normalSpeed;
-        isInvincible = false;
         
         idleImg = new GreenfootImage("eugene_idle.png");
         upImg = new GreenfootImage("eugene_up.png");
@@ -50,34 +50,14 @@ public class Eugene extends Actor
         setImage(idleImg);
     }
     
+    /**
+     * Act - do whatever the fan wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
+    
     public void act()
     {  
         handleMovement();
-    }
-    
-    public static boolean getHasMoved() {
-        return hasMoved;
-    }
-    
-    public static boolean getInvincibility() {
-        return isInvincible;
-    }
-    
-    public static int getPlayerX() {
-        return lastX;
-    }
-    
-    public static int getPlayerY() {
-        return lastY;
-    }
-    
-    public static void setLevel(int num) {
-        level = num;
-    }
-    
-    public static int getLevel()
-    {
-        return level;
     }
     
     private void handleMovement() {
@@ -156,13 +136,6 @@ public class Eugene extends Actor
     
     public int checkCollisions() {
         if (getObjectsInRange(10, Fan.class).size()>0 || getObjectsInRange(10, Hilly.class).size()>0) {
-            isInvincible = true;
-            if (currentTimer > 0) {
-                currentTimer--;
-            } else {
-                currentTimer = invincibilityTimer;
-                isInvincible = false;
-            }
             return 1;
         } else if (isTouching(Barricade.class) || isTouching(MazeWall.class) || isTouching(Wall.class)) {
             return 2;
@@ -194,6 +167,27 @@ public class Eugene extends Actor
             }
         }
         return 0;
+    }
+    
+    public static boolean getHasMoved() {
+        return hasMoved;
+    }
+    
+    public static int getPlayerX() {
+        return lastX;
+    }
+    
+    public static int getPlayerY() {
+        return lastY;
+    }
+    
+    public static void setLevel(int num) {
+        level = num;
+    }
+    
+    public static int getLevel()
+    {
+        return level;
     }
 
     public void equipDisguise(String disguise) {

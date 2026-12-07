@@ -8,6 +8,7 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Fan extends Actor
 {
+    
     protected int baseSpeed;
     private World instance;
     
@@ -15,8 +16,10 @@ public class Fan extends Actor
      * Act - do whatever the Fan wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
+    
     public void act()
     {
+        
     }
     
     public int checkCollisions() {

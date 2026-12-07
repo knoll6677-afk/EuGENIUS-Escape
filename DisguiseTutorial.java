@@ -8,16 +8,27 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class DisguiseTutorial extends Actor
 {
-    /**
-     * Act - do whatever the DisguiseTutorial wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
     
     private int timer = 250;
     
     public DisguiseTutorial(int version)
     {
         updateTutorial(version);
+    }
+    
+    /**
+     * Act - do whatever the DisguiseTutorial wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
+    
+    public void act()
+    {
+        timer--;
+        
+        if (timer <= 0)
+        {
+            getWorld().removeObject(this);
+        }
     }
     
     public void updateTutorial(int version)
@@ -47,15 +58,6 @@ public class DisguiseTutorial extends Actor
             image.setFont(new Font("Verdana", true, false, 22));
             image.drawString("+1 Speed. Faster moves.", 5, 55);
             setImage(image);            
-        }
-    }
-    public void act()
-    {
-        timer--;
-        
-        if (timer <= 0)
-        {
-            getWorld().removeObject(this);
         }
     }
 }

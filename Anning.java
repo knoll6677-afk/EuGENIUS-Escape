@@ -8,17 +8,21 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Anning extends Actor
 {
-    /**
-     * Act - do whatever the Anning wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
+    
     private int fireCooldown = 70;
     private int maxCooldown = 70;
+    private int animTimer = 0;
+    
     GreenfootImage anning = new GreenfootImage("anning.png");
     GreenfootImage anningTurn = new GreenfootImage("anning copy.png");
     int newWidth = (int)(anning.getWidth() * 5);
     int newHeight = (int)(anning.getHeight() * 5);
-    private int animTimer = 0;
+    
+    /**
+     * Act - do whatever the Anning wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
+    
     public Anning()
     {
         anning.scale(newWidth, newHeight);

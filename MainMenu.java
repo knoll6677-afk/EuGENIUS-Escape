@@ -8,11 +8,14 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class MainMenu extends GameWorld
 {
+    
     private static GreenfootSound bgMusic = new GreenfootSound("main_menu_real.wav");
+    
     /**
      * Constructor for objects of class MainMenu.
      * 
      */
+    
     public MainMenu()
     {
         GreenfootImage bg = new GreenfootImage("main_menu.png");
@@ -37,14 +40,6 @@ public class MainMenu extends GameWorld
     public static void stop_music()
     {
         bgMusic.stop();
-    }
-    
-    public void act()
-    {
-        if (!bgMusic.isPlaying() && numberOfObjects() == 3)
-        { 
-            bgMusic.play();
-        }
     }
     
     public void stopped()

@@ -8,14 +8,11 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class HeartDisplay extends Actor
 {
-    /**
-     * Act - do whatever the heartDisplay wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
-    private GreenfootImage fullHeart = new GreenfootImage("heart_full.png");
-    private GreenfootImage emptyHeart = new GreenfootImage("heart_empty.png");
+    
     private int maxHearts;
     private int heartSpacing = 5;
+    private GreenfootImage fullHeart = new GreenfootImage("heart_full.png");
+    private GreenfootImage emptyHeart = new GreenfootImage("heart_empty.png");
     
     public HeartDisplay()
     {

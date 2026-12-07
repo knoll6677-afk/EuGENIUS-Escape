@@ -8,10 +8,12 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Win extends GameWorld
 {
+    
     /**
      * Constructor for objects of class Win.
      * 
      */
+    
     public Win()
     {
         GreenfootImage bg = new GreenfootImage("win3.png");

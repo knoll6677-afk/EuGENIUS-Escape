@@ -1,10 +1,11 @@
 #BlueJ class context
 comment0.target=Exit
 comment0.text=\r\n\ Write\ a\ description\ of\ class\ exit\ here.\r\n\ \r\n\ @author\ (your\ name)\ \r\n\ @version\ (a\ version\ number\ or\ a\ date)\r\n
-comment1.params=open
-comment1.target=void\ updateStatus(boolean)
-comment2.params=
-comment2.target=boolean\ getIsOpen()
+comment1.params=
+comment1.target=Exit()
+comment1.text=\r\n\ Act\ -\ do\ whatever\ the\ exit\ wants\ to\ do.\ This\ method\ is\ called\ whenever\r\n\ the\ 'Act'\ or\ 'Run'\ button\ gets\ pressed\ in\ the\ environment.\r\n
+comment2.params=open
+comment2.target=void\ updateStatus(boolean)
 comment3.params=
-comment3.target=Exit()
+comment3.target=boolean\ getIsOpen()
 numComments=4

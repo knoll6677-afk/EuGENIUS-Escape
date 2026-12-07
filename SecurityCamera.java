@@ -8,26 +8,28 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class SecurityCamera extends Actor
 {
+    
     private int cameraStateTimer = 250;
     private int defaultTimer = 250;
-    private static boolean isScanning;
     private int scanDuration = 70;
-    GreenfootImage image = new GreenfootImage("camera.png");
-    GreenfootImage redCam = new GreenfootImage("camera_red.png");
+    private static boolean isScanning;
+    
     private static GreenfootSound scanning = new GreenfootSound("scan.mp3");
+    private GreenfootImage image = new GreenfootImage("camera.png");
+    private GreenfootImage redCam = new GreenfootImage("camera_red.png");
     private int width = (int)(image.getWidth() * 0.08);
     private int height = (int)(image.getWidth() * 0.08);
-    
-    /**
-     * Act - do whatever the SecurityCamera wants to do. This method is called whenever
-     * the 'Act' or 'Run' button gets pressed in the environment.
-     */
     
     public SecurityCamera(String start) {
         image.scale(width, height);
         redCam.scale(width, height);
         setImage(image);
     }
+    
+    /**
+     * Act - do whatever the SecurityCamera wants to do. This method is called whenever
+     * the 'Act' or 'Run' button gets pressed in the environment.
+     */
     
     public void act()
     {

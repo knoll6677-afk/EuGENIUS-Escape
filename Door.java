@@ -8,19 +8,21 @@ import greenfoot.*;  // (World, Actor, GreenfootImage, Greenfoot and MouseInfo)
  */
 public class Door extends Actor
 {
+    
     private static int x;
     private static int y;
     private static int width;
     private static int height;
-    private GreenfootImage image = new GreenfootImage("whiteDoor.png");
     private boolean set;
+    private GreenfootImage image;
+    
     /**
      * Act - do whatever the Door wants to do. This method is called whenever
      * the 'Act' or 'Run' button gets pressed in the environment.
      */
     
     public Door() {
-        //GreenfootImage image = new GreenfootImage("whiteDoor.png");
+        image = new GreenfootImage("whiteDoor.png");
         width = image.getWidth()/10;
         height = image.getHeight()/10;
         image.scale(width, height);
